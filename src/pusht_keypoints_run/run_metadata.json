@@ -1,0 +1,29 @@
+{
+  "config": {
+    "obs_dim": 18,
+    "input_features": [
+      "observation.state",
+      "observation.environment_state"
+    ],
+    "seed": 42,
+    "fold": 0,
+    "k": 4,
+    "horizon": 1,
+    "dropout": 0.1,
+    "epochs": 100,
+    "patience": 3,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001
+  },
+  "versions": {
+    "python": "3.10.9",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  },
+  "revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+  "split_manifest_sha256": "ddd1e590b47dd913cc3866e733d71ff52be40d306ebc08c2597f2a457ce1926b",
+  "observation_contract": "pusher (2) + block keypoints (16); no images"
+}
