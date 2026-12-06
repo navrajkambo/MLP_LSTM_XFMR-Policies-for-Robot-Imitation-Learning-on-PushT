@@ -22,7 +22,7 @@ A stalled ending means that, over the final 50 actions, both mean pusher displac
 
 The LSTM also clipped 2,076/15,000 actions to simulator bounds (13.84%), versus 294/15,000 for MLP (1.96%) and none for Transformer. This is consistent with some unreliable extrapolation, but clipping alone does not explain the failures of all three models.
 
-Sources: [model summary](../src/pusht_keypoints_run/simulator_evaluation/9c02c6adbfd8730b/model_summary.csv), [per-checkpoint summary](../src/pusht_keypoints_run/simulator_evaluation/9c02c6adbfd8730b/per_checkpoint_summary.csv), and the per-episode JSON traces beside them.
+Sources: [model summary](baselines/simulator_original_50_summary.csv), [per-checkpoint summary](baselines/simulator_original_50_checkpoints.csv), and the per-episode JSON traces beside them.
 
 ## One actual example: LSTM, start 10000
 
@@ -139,7 +139,7 @@ All five rows use the same 10 development starts, 20000..20009. This is a small 
 | Relative H=8 + jitter, execute 1 | 0/10 | 44.17% | 38.53% |
 | Relative H=8 + jitter, execute 4 | 0/10 | 45.04% | 38.09% |
 
-Data: [development comparison](../src/pusht_keypoints_run/repair_pilot/development_comparison.csv). The four-action protocol substantially helped the plain H=8 model. After relative encoding/jitter, replanning every step and executing four actions had similar average maximum overlap. Therefore the confirmation test retained **one action per replan**, matching the proposal and reducing protocol changes.
+Data: [development comparison](baselines/relative_h8_development_comparison.csv). The four-action protocol substantially helped the plain H=8 model. After relative encoding/jitter, replanning every step and executing four actions had similar average maximum overlap. Therefore the confirmation test retained **one action per replan**, matching the proposal and reducing protocol changes.
 
 ### Frozen 50-start confirmation
 
@@ -152,7 +152,7 @@ The chosen relative H=8 checkpoint was frozen before evaluating 50 new starts, 3
 
 ![Original and repaired policy on the same 50 fresh simulator starts](assets/pusht_repair_confirmation.png)
 
-Sources: [confirmation summary](../src/pusht_keypoints_run/repair_pilot/confirmation/summary.csv), [per-start results](../src/pusht_keypoints_run/repair_pilot/confirmation/episodes.csv), [frozen checkpoint hashes and protocol](../src/pusht_keypoints_run/repair_pilot/confirmation/protocol.json).
+Sources: [confirmation summary](baselines/relative_h8_confirmation_summary.csv), [per-start results](baselines/relative_h8_confirmation_episodes.csv), [frozen checkpoint hashes and protocol](baselines/relative_h8_confirmation_protocol.json).
 
 ### What this establishes
 
@@ -167,7 +167,7 @@ Keep these results as an honest negative/partial-improvement result. Next experi
 
 Using the installed simulator's T geometry and fixed goal pose, the final **recorded observation** of each of the 206 demonstrations was reconstructed geometrically. Their mean coverage was 84.71%, ranging from 77.22% to 90.14%; none of those recorded endpoints exceeded 95%. The fitted mean terminal block pose was approximately (255.38, 255.85, 0.7843 rad), close to the simulator goal (256, 256, 0.7854 rad), so this does not indicate a systematic goal-position offset. Terminal pose spread was about 5 coordinate units per axis and 0.057 rad in angle; thin block arms make small pose errors consequential for overlap.
 
-Data: [expert final-observation coverage audit](../src/pusht_keypoints_run/repair_pilot/expert_final_coverage_audit.csv).
+Data: [expert final-observation coverage audit](baselines/expert_final_coverage.csv).
 
 This is a dataset/terminal-convention limitation to investigate, not a reason to silently relax the simulator threshold. A recorded endpoint is not necessarily the state after applying the last recorded action; final unrecorded transitions can matter. The earlier expert replay did cross the success threshold in one checked trajectory. Consequently, these observations do **not** prove that all demonstrations fail when replayed. They do show that low action MSE and matching the recorded terminal-pose distribution are insufficient guarantees of the more precise simulator goal condition.
 
@@ -197,3 +197,7 @@ An optional `goal_error` observation representation saves simulator-derived targ
 Simulator summaries now distinguish policy variants and include peak normalized reward and stalled endings alongside raw overlap and strict success. Keep development seeds 20000..20009 for tuning; previously inspected seed sets are not unseen final evaluations.
 
 Validation performed on this implementation: two-epoch training on a small real-data subset, saved-checkpoint reload/reuse, RNG restoration, a five-step live simulator rollout, summary generation, and likelihood/gradient/masking checks for all three backbones. Whole-chunk likelihood agrees with PyTorch's mixture-distribution reference; original checkpoint actions remain exactly unchanged. These are implementation checks, not evidence of improved task completion. At the time of those implementation checks, no full GMM training or success-rate evaluation had been performed. The subsequent local execution reused a completed 83-epoch GMM run and found 3/10 development successes; see [the completed run and limitations](PushT_Local_Repair_Run.md).
+
+## Preserved historical results
+
+Baseline tables and earlier pilot measurements are consolidated in [doc/baselines](baselines/README.md). Superseded raw traces and run caches are preserved in [the verified archive](archive/README.md); current model checkpoints and the matched 50-start evaluations remain active. The repair rationale, source mapping and BibTeX are in [the original-versus-repaired comparison](PushT_Original_vs_Repaired_LSTM.md#sources-and-citation-guidance).

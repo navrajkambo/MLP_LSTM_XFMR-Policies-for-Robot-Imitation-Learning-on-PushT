@@ -46,7 +46,8 @@ def compare():
             exec(compile("".join(cell["source"]), cell["id"], "exec"), namespace)
         namespace.update(SIM_CHECKPOINT_SOURCE="custom", SIM_CUSTOM_CHECKPOINTS=[original],
                          SIM_EPISODE_SEEDS=list(range(40000, 40050)), SIM_VIDEO_SEEDS=[],
-                         SIM_RECORD_VIDEOS=False, SIM_EXECUTION_STEPS=1)
+                         SIM_RECORD_VIDEOS=False, SIM_EXECUTION_STEPS=1,
+                         SIM_OUTPUT_ROOT=reference.parent)
         original_rows, original_dir = namespace["run_simulator_evaluation"]()
     finally:
         os.chdir(previous)

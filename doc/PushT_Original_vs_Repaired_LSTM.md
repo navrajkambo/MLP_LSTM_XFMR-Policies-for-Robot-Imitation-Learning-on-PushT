@@ -88,6 +88,15 @@ The CSVs in this folder are exact copies of the saved comparison inputs/results.
 
 ## Applying the repair to all three architectures
 
-Yes: use the same relative observations/actions, K=4, H=8, four-component mixture head, pusher jitter, masking and training budget for MLP, LSTM and Transformer, while retaining their distinct backbones. The existing GMM factory and repair trainer already support all three; the original P1/P2/P3 and CV sections still use deterministic MSE training.
+Yes: use the same relative observations/actions, K=4, H=8, four-component mixture head, pusher jitter, masking and training budget for MLP, LSTM and Transformer, while retaining their distinct backbones. The main notebook now applies this repaired pipeline to all three architectures in P1/P2/P3 and cross-validation. Shared settings precede INIT and the training loops; a separate repair-training section is no longer needed.
 
-Integrating an explicit original/repaired configuration into shared notebook training and evaluation would make that comparison easier to run. Keep the original checkpoints/results as baselines and store new runs separately. Use matching episode splits, training seeds, validation selection and simulator starts across architectures. Compare common point-action error and simulator metrics; NLL values cannot be compared numerically with MSE. A larger evaluation should repeat across the proposal's five folds and three seeds. A deterministic relative H=8 control is also needed to isolate the mixture head from the other repair changes.
+There is one repaired training configuration and no original/repaired switch. Legacy loading remains available internally for the frozen comparison only. Keep the original checkpoints/results as baselines and store new runs separately. Use matching episode splits, training seeds, validation selection and simulator starts across architectures. Compare common point-action error and simulator metrics; NLL values cannot be compared numerically with MSE. A larger evaluation should repeat across the proposal's five folds and three seeds. A deterministic relative H=8 control is also needed to isolate the mixture head from the other repair changes.
+
+
+## Current notebook training workflow
+
+Use **Train repaired MLP, LSTM and Transformer - one cell** for a local run. The shared settings default to K=4, H=8, four GMM components, 3-unit training jitter, 100 maximum epochs and patience 10. Enable `RUN_CROSS_VALIDATION` there for the 45-run sweep. Save setting edits before running the shortcut. Colab users run Setup A and the shared sections in order.
+
+New checkpoints/results are isolated under `pusht_keypoints_run/repaired_policies/<configuration fingerprint>`. Training and validation use GMM NLL; test tables retain normalized/raw-coordinate point-action MSE. The stay-current-pusher predictor is the simple relative-action baseline. The existing 23/50 frozen-checkpoint result remains a historical measurement, not a new result for all three architectures.
+
+Integration checks used a small real-data subset: two training epochs for all three policies, two folds of CV, checkpoint save/reload, fold-specific normalization with held-out-data leakage checks, consistent jitter/target decoding, terminal masks, cached CV reuse, RNG restoration and five-step simulator rollouts for all three architectures. These checks validate the wiring; full new MLP/Transformer training and the 45-run sweep have not yet been performed.

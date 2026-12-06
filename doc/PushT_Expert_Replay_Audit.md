@@ -143,3 +143,7 @@ Open [PushT_Expert_Replay_Audit.ipynb](../src/PushT_Expert_Replay_Audit.ipynb), 
 ![Replay audit overview](../src/pusht_expert_replay_audit/0dd21913eeb7b3bb/audit_overview.png)
 
 ![Largest state-replay discrepancy](../src/pusht_expert_replay_audit/0dd21913eeb7b3bb/example_episode.png)
+
+## Historical-cache cleanup
+
+Aggregate audit CSVs, figures, protocol and conclusions remain directly available. Per-episode step/summary caches were consolidated into the [verified legacy archive](archive/README.md). Restore those entries to reuse the old per-episode cache; otherwise rerunning the audit replays the episodes and regenerates it.

@@ -40,11 +40,11 @@ The three successful starts were 20002, 20003 and 20004. This is promising parti
 
 ## Saved outputs
 
-- [Executed notebook record](../src/pusht_keypoints_run/local_repair_run/PushT_Repair_Local_Executed.ipynb)
-- [Full execution log, including live checks](../src/pusht_keypoints_run/local_repair_run/run.log)
-- [Episode scores](../src/pusht_keypoints_run/simulator_evaluation/9d21ee725472dabb/episodes.csv)
-- [Checkpoint summary](../src/pusht_keypoints_run/simulator_evaluation/9d21ee725472dabb/per_checkpoint_summary.csv)
-- [Live verification](../src/pusht_keypoints_run/local_repair_run/live_verification.json)
+- [Historical executed notebook record (ZIP)](archive/legacy_runs.zip)
+- [Historical execution log, including live checks (ZIP)](archive/legacy_runs.zip)
+- [Episode scores](baselines/gmm_development_10_episodes.csv)
+- [Checkpoint summary](baselines/gmm_development_10_summary.csv)
+- [Live verification](baselines/gmm_development_live_verification.json)
 - [Training history](../src/pusht_keypoints_run/repair_training/c697a9f8ab7d0fe5/history.csv)
 
 The executed notebook is a record of selected cells; use the original notebook and its local shortcut for future runs. Runner overrides enable repair training and select the repair checkpoint, development starts and one action per replan, even though the saved SIM settings cell displays its defaults.
@@ -53,6 +53,8 @@ The executed notebook is a record of selected cells; use the original notebook a
 
 GIFs were recorded at two frames per second from the fresh checks, using Pillow because optional MP4 packages are absent. Neither selected example is a success; both approach the target. They were chosen before examining outcomes.
 
-![Start 20000, peak coverage 91.80%](../src/pusht_keypoints_run/local_repair_run/episode_20000.gif)
+![Start 20000, peak coverage 91.80%](assets/pusht_development_20000.gif)
 
-![Start 20001, peak coverage 94.00%](../src/pusht_keypoints_run/local_repair_run/episode_20001.gif)
+![Start 20001, peak coverage 94.00%](assets/pusht_development_20001.gif)
+
+Historical execution/cache files are now in the [verified archive](archive/README.md). CSVs and GIFs remain directly available through the links above.
