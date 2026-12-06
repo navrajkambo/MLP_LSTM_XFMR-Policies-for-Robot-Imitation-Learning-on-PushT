@@ -182,3 +182,18 @@ The full 206-episode audit is now complete. See [PushT_Expert_Replay_Audit.md](P
 ## Follow-up: collector and converter source behavior
 
 Source tracing is recorded in [the expert replay audit report](PushT_Expert_Replay_Audit.md#source-tracing-how-recording-and-conversion-handle-the-ending). The original collector saves each observation/human-action pair before executing the action, so the final outcome may be absent. Historical conversion code independently marks the recording boundary and shifts/repeats the reward, done and success fields. This explains the observed terminal-field pattern without implying that the final action is fake. The precise converter lineage and original environment stop condition for our pinned dataset remain unverified.
+
+
+## Next notebook experiment: a mixture action head
+
+The original notebook now includes an optional four-component Gaussian-mixture head for each of the existing MLP, LSTM and Transformer feature extractors. This tests the hypothesis that squared-error regression averages incompatible expert action modes. That hypothesis remains unproven for these failed rollouts.
+
+Each component predicts one entire H-action chunk. Training minimizes masked negative log likelihood per valid action coordinate; inference selects the highest-weight component's mean chunk rather than averaging components. Final recorded actions remain valid BC targets; only future targets beyond the episode boundary are masked. Existing checkpoints default to their original deterministic decoding.
+
+The REPAIR section defaults to LSTM, K=4, H=8, relative geometry/actions and 3-unit pusher jitter, matching the preceding relative pilot except for the action head. Set `REPAIR_DISTRIBUTION = "deterministic"` for the matching MSE control. Training remains opt-in through `RUN_REPAIR_TRAINING = True` and writes a separate experiment directory. Its printed validation loss is NLL, so do not compare its numeric magnitude directly with the previous MSE losses.
+
+An optional `goal_error` observation representation saves simulator-derived target keypoints with the checkpoint and exposes target-minus-current errors. With a fixed target and independent feature normalization this is a sign-flipped version of normalized absolute landmarks, so it adds no new state information. Leave it unchanged while testing the mixture-head hypothesis.
+
+Simulator summaries now distinguish policy variants and include peak normalized reward and stalled endings alongside raw overlap and strict success. Keep development seeds 20000..20009 for tuning; previously inspected seed sets are not unseen final evaluations.
+
+Validation performed on this implementation: two-epoch training on a small real-data subset, saved-checkpoint reload/reuse, RNG restoration, a five-step live simulator rollout, summary generation, and likelihood/gradient/masking checks for all three backbones. Whole-chunk likelihood agrees with PyTorch's mixture-distribution reference; original checkpoint actions remain exactly unchanged. These are implementation checks, not evidence of improved task completion. At the time of those implementation checks, no full GMM training or success-rate evaluation had been performed. The subsequent local execution reused a completed 83-epoch GMM run and found 3/10 development successes; see [the completed run and limitations](PushT_Local_Repair_Run.md).

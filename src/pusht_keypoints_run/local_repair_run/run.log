@@ -1,0 +1,134 @@
+LOCAL REPAIR: 34 cells; Colab setup skipped.
+Interrupt the kernel to stop. Outputs and errors appear here.
+LSTM repair settings from the notebook; training enabled; 10 development starts, execute=1.
+
+[1/34] runtime-local: # %pip uninstall -y torch torchvision torchaudio
+Python environment: C:\Python310\python.exe
+PyTorch: 2.11.0+cu128 | PyTorch CUDA build: 12.8
+Local GPU: NVIDIA GeForce RTX 4060 Laptop GPU | CUDA computation passed
+Device: cuda:0 | Outputs: C:\Users\nkambo\Documents\Github\EECE568_26-27\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\src\pusht_keypoints_run
+
+[2/34] runtime-dependencies: import importlib.util
+Notebook dependencies found for local
+
+[3/34] d689b0c9: import time
+Running on torch.__version__ =  2.11.0+cu128
+
+[4/34] e06c901b: import json
+
+[5/34] 58af39eb: def seed_everything(seed):
+
+[6/34] 4467ab8a: def loss_parts(pred, target, mask):
+
+[7/34] 5fbfd2ba: def run_epoch(model, loader, optimizer=None):
+
+[8/34] 0526cfd2: @torch.no_grad()
+
+[9/34] 4e6c6cdb: def train_policy(name, cls):
+
+[10/34] 294bc017: def check_network(name, network):
+
+[11/34] bf34c1a1: INPUT_FEATURES = ["observation.state", "observation.environment_state"]
+Device: cuda:0
+
+[12/34] 26627b68: trained, histories, checkpoint_paths = {}, {}, {}
+
+[13/34] 95509841: REPO_ID = "lerobot/pusht_keypoints"
+Using complete cached dataset at pinned revision: ace8c161a68bc025c21a5f29f85b86a9a2c5e64b
+
+[14/34] a385c849: print("Revision:", REVISION)
+Revision: ace8c161a68bc025c21a5f29f85b86a9a2c5e64b
+Format: v3.0 FPS: 10
+Official splits: {'train': '0:206'}
+Parquet shards: ['data/chunk-000/file-000.parquet']
+Rows / columns: (25650, 11)
+observation.state: list<element: float>
+  child 0, element: float
+observation.environment_state: list<element: float>
+  child 0, element: float
+action: list<element: float>
+  child 0, element: float
+episode_index: int64
+frame_index: int64
+timestamp: float
+next.reward: float
+next.done: bool
+next.success: bool
+index: int64
+task_index: int64
+-- schema metadata --
+pandas: '{"index_columns": [], "column_indexes": [], "columns": [{"name":' + 1455
+Column names: ['observation.state', 'observation.environment_state', 'action', 'episode_index', 'frame_index', 'timestamp', 'next.reward', 'next.done', 'next.success', 'index', 'task_index']
+Input feature order: ['observation.state', 'observation.environment_state'] -> 18 coordinates
+Videos: None
+
+[15/34] d03c6534: required = {"episode_index", "frame_index", "timestamp", "index", "observation.state", "ob
+
+[16/34] 2224da77: episode_table = df.groupby("episode_index").agg(frames=("frame_index", "size"),
+Short episodes (< max(k,H)): 0
+Episode lengths: [(105, 6), (118, 4), (159, 4), (125, 4), (107, 4)]
+
+[17/34] 0c19133b: SPLIT_SEED = 42               # independent of the model/training seed
+
+[18/34] d2925b26: display(pd.DataFrame([{"split": n, "episodes": len(ids), "frames": int((frame_split==n).su
+Manifest SHA256: ddd1e590b47dd913cc3866e733d71ff52be40d306ebc08c2597f2a457ce1926b
+
+[19/34] bd316e9e: train_mask = frame_split == "train"
+
+[20/34] 9b30b7de: class EpisodeWindows(Dataset):
+
+[21/34] cca7a1c7: datasets = {n: EpisodeWindows(ids, K, H) for n, ids in split_ids.items()}
+Input / target / mask shapes: torch.Size([4, 18]) torch.Size([1, 2]) torch.Size([1])
+
+[22/34] ef0ed796: print("Train samples:", len(datasets["train"]))
+Train samples: 18233
+Validation samples: 2147
+Test samples: 5270
+
+[23/34] df5c00d3: class MLPPolicy(nn.Module):
+
+[24/34] cf043e72: class LSTMPolicy(nn.Module):
+
+[25/34] c18de6f3: class TransformerPolicy(nn.Module):
+
+[26/34] gmm-definitions: import torch
+
+[27/34] policy-feature-representation: def simulator_goal_keypoints():
+
+[28/34] 6f5ad80b: import torch
+
+[29/34] repair-settings: RUN_REPAIR_TRAINING = True
+
+[30/34] repair-training: def train_repair_policy():
+Reusing completed repair training: C:\Users\nkambo\Documents\Github\EECE568_26-27\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\src\pusht_keypoints_run\repair_training\c697a9f8ab7d0fe5\best.pt
+
+[31/34] sim-settings: RUN_SIMULATION = True  # set True when ready; no training is performed
+
+[32/34] sim-helpers: from collections import deque
+
+[33/34] sim-run: if RUN_SIMULATION:
+Verified: 18D schema, ordered block geometry/orientation, 10 Hz control.
+1 checkpoints x 10 starts = 10 episodes
+Outputs: C:\Users\nkambo\Documents\Github\EECE568_26-27\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\src\pusht_keypoints_run\simulator_evaluation\9d21ee725472dabb
+Skipping completed LSTM_fold0_seed42 start 20000
+Skipping completed LSTM_fold0_seed42 start 20001
+Skipping completed LSTM_fold0_seed42 start 20002
+Skipping completed LSTM_fold0_seed42 start 20003
+Skipping completed LSTM_fold0_seed42 start 20004
+Skipping completed LSTM_fold0_seed42 start 20005
+Skipping completed LSTM_fold0_seed42 start 20006
+Skipping completed LSTM_fold0_seed42 start 20007
+Skipping completed LSTM_fold0_seed42 start 20008
+Skipping completed LSTM_fold0_seed42 start 20009
+
+[34/34] sim-summary: if RUN_SIMULATION:
+PARTIAL evaluation: not 50 starts per checkpoint
+Coverage is raw overlap; normalized reward = clip(coverage/0.95, 0, 1). Success requires raw coverage > 0.95.
+No videos recorded. Enable SIM_RECORD_VIDEOS and rerun SIM to record the preselected starts.
+Saved simulator results: C:\Users\nkambo\Documents\Github\EECE568_26-27\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\src\pusht_keypoints_run\simulator_evaluation\9d21ee725472dabb
+
+Local run completed. Save the notebook to retain the displayed outputs.
+Live verification: rerunning starts 20000 and 20001, saving GIFs with Pillow.
+Verified live start 20000 peak overlap 0.9179698438029978 GIF: C:\Users\nkambo\Documents\Github\EECE568_26-27\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\src\pusht_keypoints_run\local_repair_run\episode_20000.gif
+Verified live start 20001 peak overlap 0.9399985679615787 GIF: C:\Users\nkambo\Documents\Github\EECE568_26-27\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\src\pusht_keypoints_run\local_repair_run\episode_20001.gif
+SAVED RUN: C:\Users\nkambo\Documents\Github\EECE568_26-27\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\src\pusht_keypoints_run\local_repair_run
