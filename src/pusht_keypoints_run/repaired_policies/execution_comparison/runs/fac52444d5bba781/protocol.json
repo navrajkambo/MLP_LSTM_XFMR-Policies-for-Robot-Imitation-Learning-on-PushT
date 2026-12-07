@@ -1,0 +1,36 @@
+{
+  "implementation_version": 1,
+  "environment": "gym_pusht/PushT-v0",
+  "obs_type": "environment_state_agent_pos",
+  "max_steps": 300,
+  "episode_seeds": [
+    20000,
+    20001,
+    20002,
+    20003,
+    20004,
+    20005,
+    20006,
+    20007,
+    20008,
+    20009
+  ],
+  "record_videos": false,
+  "video_seeds": [],
+  "control_hz": 10,
+  "action_execution": "execute 2 actions then replan; clip to action_space",
+  "dataset_revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+  "checkpoint_sha256": {
+    "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold0_seed0\\best.pt": "5dcb07eeb8a3c4d07d344f333c9c50c3883b51dbfe7663da9e2b7e74fa45bce4",
+    "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold0_seed1\\best.pt": "ae6c77d7f540927c57f0794d5ac91b5a40a9247ef65b15a59cc5b81d1c27ec86",
+    "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold0_seed2\\best.pt": "90545c5aa89f73f19ff4a985ad8a75b9fe243fc02d4e8bde26f72f69efbbcdd1"
+  },
+  "versions": {
+    "gym-pusht": "0.1.8",
+    "gymnasium": "1.4.0",
+    "pymunk": "6.11.1",
+    "torch": "2.11.0+cu128",
+    "numpy": "2.2.6"
+  },
+  "execution_steps": 2
+}

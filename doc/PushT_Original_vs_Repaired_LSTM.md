@@ -100,3 +100,5 @@ Use **Train repaired MLP, LSTM and Transformer - one cell** for a local run. The
 New checkpoints/results are isolated under `pusht_keypoints_run/repaired_policies/<configuration fingerprint>`. Training and validation use GMM NLL; test tables retain normalized/raw-coordinate point-action MSE. The stay-current-pusher predictor is the simple relative-action baseline. The existing 23/50 frozen-checkpoint result remains a historical measurement, not a new result for all three architectures.
 
 Integration checks used a small real-data subset: two training epochs for all three policies, two folds of CV, checkpoint save/reload, fold-specific normalization with held-out-data leakage checks, consistent jitter/target decoding, terminal masks, cached CV reuse, RNG restoration and five-step simulator rollouts for all three architectures. These checks validate the wiring; full new MLP/Transformer training and the 45-run sweep have not yet been performed.
+
+Detailed model equations, the exact masked likelihood loss and block diagrams are in [PushT_Repaired_Policy_Equations.md](PushT_Repaired_Policy_Equations.md).

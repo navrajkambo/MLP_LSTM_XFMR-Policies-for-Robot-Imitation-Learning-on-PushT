@@ -1,0 +1,63 @@
+{
+  "question": "Does observation history improve a policy over current-state MLP?",
+  "baseline": {
+    "model": "MLP",
+    "k": 1
+  },
+  "k_values": [
+    1,
+    4
+  ],
+  "models": [
+    "MLP",
+    "LSTM",
+    "Transformer"
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "cv_experiment_ids": {
+    "1": "d783437937bd2eab",
+    "4": "2e61aa056721e236"
+  },
+  "revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+  "split_hash": "ddd1e590b47dd913cc3866e733d71ff52be40d306ebc08c2597f2a457ce1926b",
+  "policy_config": {
+    "obs_dim": 18,
+    "input_features": [
+      "observation.state",
+      "observation.environment_state"
+    ],
+    "horizon": 8,
+    "dropout": 0.1,
+    "epochs": 100,
+    "patience": 10,
+    "batch_size": 256,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "policy_distribution": "gmm",
+    "observation_representation": "pusher_relative_block",
+    "action_representation": "pusher_relative",
+    "pusher_noise_std": 3.0,
+    "mixture_components": 4,
+    "mixture_minimum_std": 0.02,
+    "training_objective": "gmm_nll_per_coordinate",
+    "pipeline_version": 3
+  },
+  "versions": {
+    "python": "3.10.9",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3"
+  }
+}

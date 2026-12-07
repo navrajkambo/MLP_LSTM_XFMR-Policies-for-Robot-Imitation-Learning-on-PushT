@@ -1,0 +1,28 @@
+{
+  "experiment_id": "2e61aa056721e236",
+  "model": "Transformer",
+  "fold": 1,
+  "seed": 2,
+  "k": 4,
+  "horizon": 8,
+  "dropout": 0.1,
+  "parameters": 76996,
+  "best_epoch": 64,
+  "epochs_run": 74,
+  "best_validation_loss": -0.7793779821673729,
+  "training_objective": "gmm_nll_per_coordinate",
+  "seconds": 109.1462254524231,
+  "normalized_mse": 0.0709454166573611,
+  "raw_coordinate_mse": 676.3762225168724,
+  "episode_mean_raw_mse": 632.0001801737266,
+  "horizon_raw_mse": [
+    89.46690743766825,
+    207.82240017494493,
+    368.89574660624356,
+    558.9922566875912,
+    764.1106709259406,
+    969.8860922759434,
+    1170.4325457622701,
+    1348.4746072680691
+  ]
+}
