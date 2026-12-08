@@ -179,3 +179,98 @@ calibration_max=float(drift.expert_replay_recorded_rmse.max())
  'sources':manifest},indent=2),encoding='utf-8')
 print('Verified 4,500 task rollouts and 270 diagnostic cases / 27,000 steps. Tables and figures refreshed.')
 print('Maximum replay-recording RMSE:',calibration_max)
+
+# Completed proposal grid: supersedes the smaller k=1/4-only report summaries.
+PROPOSAL = ROOT / 'src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac'
+FULL = PROPOSAL / 'simulator/003dcd80c0d8094a'
+full_names = ['episodes.csv','condition_summary.csv','seed_means.csv','per_checkpoint_summary.csv',
+              'paired_seed_differences.csv','paired_difference_summary.csv','proposal_simulator_protocol.json',
+              'evaluation_sources.json','evaluation_complete.json']
+full_sources = [(FULL/name, 'proposal_'+name) for name in full_names]
+full_sources += [(PROPOSAL/name, 'proposal_'+name) for name in
+                 ['study.json','training_complete.json','offline_runs.csv','offline_summary.csv',
+                  'offline_seed_means.csv','offline_prediction_index.csv']]
+for source,name in full_sources:
+    target=DATA/name;shutil.copyfile(source,target)
+    manifest.append({'source':str(source.relative_to(ROOT)).replace('\\','/'),
+                     'copy':'data/'+name,'sha256':hashlib.sha256(target.read_bytes()).hexdigest()})
+study=json.loads((DATA/'proposal_study.json').read_text())
+conditions=[c['condition'] for c in study['conditions']]
+full=pd.read_csv(DATA/'proposal_episodes.csv')
+keys=['condition','model','fold','training_seed','episode_seed']
+expected=set(itertools.product(conditions,models,range(5),range(3),range(60000,60050)))
+assert len(full)==13500 and not full.duplicated(keys).any()
+assert set(full[keys].itertuples(index=False,name=None))==expected
+assert full.success.dtype==bool and set(full.execution_steps)=={1}
+for c in study['conditions']:
+    group=full[full.condition==c['condition']]
+    for field in ['k','horizon','dropout']:assert set(group[field])=={c[field]}
+metrics=['success','final_coverage','max_coverage','mean_coverage','stalled_ending']
+assert np.isfinite(full[['final_coverage','max_coverage','mean_coverage']]).all().all()
+assert full[['final_coverage','max_coverage','mean_coverage']].min().min()>=0
+assert full[['final_coverage','max_coverage','mean_coverage']].max().max()<=1
+fs=full.groupby(['condition','model','fold','training_seed'])[metrics].mean().groupby(['condition','model','training_seed']).mean()
+fa=fs.groupby(['condition','model']).agg(['mean','std']);fa.columns=['_'.join(c) for c in fa.columns]
+saved=pd.read_csv(DATA/'proposal_condition_summary.csv').set_index(['condition','model'])
+np.testing.assert_allclose(fa.sort_index(),saved[fa.columns].sort_index(),rtol=1e-10,atol=1e-12)
+fa['successes']=full.groupby(['condition','model']).success.sum()
+fa['episodes']=full.groupby(['condition','model']).size()
+fa.to_csv(DATA/'proposal_verified_summary.csv')
+offline_full=pd.read_csv(DATA/'proposal_offline_runs.csv')
+assert len(offline_full)==270 and not offline_full.duplicated(['condition','model','fold','seed']).any()
+of=offline_full.groupby(['condition','model','seed'])[['immediate_raw_mse','raw_coordinate_mse','normalized_mse']].mean()
+oa=of.groupby(['condition','model']).agg(['mean','std']);oa.columns=['_'.join(c) for c in oa.columns]
+saved_off=pd.read_csv(DATA/'proposal_offline_summary.csv').set_index(['condition','model'])
+np.testing.assert_allclose(oa.sort_index(),saved_off[oa.columns].sort_index(),rtol=1e-10,atol=1e-10)
+completion=json.loads((DATA/'proposal_training_complete.json').read_text())
+assert len(completion['checkpoints'])==270
+for record in completion['checkpoints']:
+    assert hashlib.sha256(Path(record['path']).read_bytes()).hexdigest()==record['sha256'], 'Checkpoint hash changed.'
+paired=pd.read_csv(DATA/'proposal_paired_seed_differences.csv').set_index(['condition','model','training_seed'])
+for label,ref,mlp in [('k4_H8_drop01','history_k4',False),('own_k1','history_k1',False),('mlp_k1','history_k1',True)]:
+    for (condition,model),group in fs.groupby(level=[0,1]):
+        candidate=group.droplevel([0,1])
+        reference=fs.loc[(ref,'MLP' if mlp else model)]
+        for m in metrics:
+            np.testing.assert_allclose(candidate[m]-reference[m],paired.loc[(condition,model),m+'_difference_vs_'+label],atol=1e-12)
+
+names={'history_k1':'$k=1$','history_k2':'$k=2$','history_k4':'$k=4$ (reference)',
+       'history_k8':'$k=8$','horizon_H1':'$H=1$ ($k=4$)','dropout_off':'Dropout 0 ($k=4$)'}
+rows=[]
+for c in conditions:
+    cells=[f"{100*fa.loc[(c,m),'success_mean']:.2f} $\\pm$ {100*fa.loc[(c,m),'success_std']:.2f}" for m in models]
+    rows.append(names[c]+' & '+' & '.join(cells)+' \\\\')
+(HERE/'results_table.tex').write_text('\\begin{tabular}{lrrr}\\toprule\nSetting & MLP & LSTM & Transformer\\\\\\midrule\n'+'\n'.join(rows)+'\n\\bottomrule\\end{tabular}\n',encoding='utf-8')
+
+fig,axes=plt.subplots(2,2,figsize=(6.4,6.0),layout='constrained')
+histories=['history_k1','history_k2','history_k4','history_k8']
+xx=np.arange(4)
+for m in models:
+    for ax,metric,title,ylabel in [(axes[0,0],'success','(a) History: task success','Success (%)'),
+                                   (axes[0,1],'final_coverage','(b) History: final overlap','Overlap (%)')]:
+        vals=[100*fa.loc[(c,m),metric+'_mean'] for c in histories]
+        sd=[100*fa.loc[(c,m),metric+'_std'] for c in histories]
+        ax.errorbar(xx,vals,yerr=sd,color=palette[m],marker='o',markersize=3,capsize=2,lw=1.3,label=m)
+        ax.set(title=title,ylabel=ylabel)
+    axes[1,0].errorbar(xx,[oa.loc[(c,m),'immediate_raw_mse_mean'] for c in histories],
+                      yerr=[oa.loc[(c,m),'immediate_raw_mse_std'] for c in histories],
+                      marker='o',markersize=3,capsize=2,lw=1.3,color=palette[m],label=m)
+for ax in [axes[0,0],axes[0,1],axes[1,0]]:ax.set_xticks(xx,['1','2','4','8']);ax.set_xlabel('Observation history k',fontsize=8)
+axes[0,0].set_ylim(bottom=0);axes[0,1].set_ylim(bottom=0)
+axes[1,0].set(title='(c) History: first-action MSE',ylabel='Coordinate units squared',ylim=(0,None))
+controls=['horizon_H1','history_k4','dropout_off']
+for i,m in enumerate(models):
+    axes[1,1].bar(np.arange(3)+(i-1)*.24,[100*fa.loc[(c,m),'success_mean'] for c in controls],.23,
+                  yerr=[100*fa.loc[(c,m),'success_std'] for c in controls],capsize=2,color=palette[m],label=m)
+axes[1,1].set_xticks(np.arange(3),['H=1','Reference','Dropout 0'])
+axes[1,1].set(title='(d) Controls at k=4',ylabel='Success (%)')
+axes[0,0].legend(fontsize=7,frameon=False)
+for ax in axes.flat:
+    ax.tick_params(labelsize=8);ax.set_title(ax.get_title(),fontsize=9);ax.yaxis.label.set_size(8);ax.grid(alpha=.2,axis='y')
+fig.savefig(FIG/'proposal_results.pdf');fig.savefig(FIG/'proposal_results.png',dpi=180);plt.close(fig)
+provenance=json.loads((HERE/'provenance.json').read_text())
+provenance.update(core_history_study_id=STUDY.name,study_id=PROPOSAL.name,simulator_id=FULL.name,
+                  verified_episodes=13500,verified_checkpoints=270,verified_conditions=18,
+                  unique_simulator_starts=50,checkpoint_hashes_verified=True,sources=manifest)
+(HERE/'provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8')
+print('FULL GRID VERIFIED: 270 checkpoint hashes, 13,500 unique complete evaluation rows, 18 model/settings conditions; offline and paired seed summaries reproduced.')

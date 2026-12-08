@@ -1,6 +1,6 @@
 # Compounding-error analysis: completed findings
 
-This analysis is complete and is now included in the editable report. The extended step 3 ablation evaluations are still running and are not treated as complete results here. Simulation videos are omitted by scope choice.
+This analysis is complete and is now included in the editable report. The extended step 3 ablation evaluations are also complete; see the separate final evaluation findings for all 13,500 task outcomes. Simulation videos are omitted by scope choice.
 
 ## What was measured
 

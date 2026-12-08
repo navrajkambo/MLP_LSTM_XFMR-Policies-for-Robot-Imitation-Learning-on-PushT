@@ -1,9 +1,9 @@
-\begin{tabular}{lrrrrr}\toprule
-Policy & $k$ & Successes & Success (\%) & Peak (\%) & Final (\%)\\\midrule
-MLP & 1 & 7/750 & 0.93 $\pm$ 0.83 & 38.7 & 19.1 \\
-MLP & 4 & 4/750 & 0.53 $\pm$ 0.23 & 49.1 & 27.6 \\
-LSTM & 1 & 9/750 & 1.20 $\pm$ 0.40 & 37.5 & 17.6 \\
-LSTM & 4 & 77/750 & 10.27 $\pm$ 3.21 & 70.1 & 55.5 \\
-Transformer & 1 & 21/750 & 2.80 $\pm$ 3.02 & 48.9 & 27.6 \\
-Transformer & 4 & 47/750 & 6.27 $\pm$ 3.63 & 62.9 & 42.0 \\
+\begin{tabular}{lrrr}\toprule
+Setting & MLP & LSTM & Transformer\\\midrule
+$k=1$ & 0.93 $\pm$ 0.83 & 1.20 $\pm$ 0.40 & 2.80 $\pm$ 3.02 \\
+$k=2$ & 3.47 $\pm$ 1.22 & 8.67 $\pm$ 1.62 & 3.60 $\pm$ 1.74 \\
+$k=4$ (reference) & 0.53 $\pm$ 0.23 & 10.27 $\pm$ 3.21 & 6.27 $\pm$ 3.63 \\
+$k=8$ & 2.00 $\pm$ 2.12 & 11.87 $\pm$ 3.21 & 5.60 $\pm$ 1.44 \\
+$H=1$ ($k=4$) & 0.13 $\pm$ 0.23 & 0.00 $\pm$ 0.00 & 0.13 $\pm$ 0.23 \\
+Dropout 0 ($k=4$) & 1.47 $\pm$ 0.83 & 1.73 $\pm$ 1.97 & 1.73 $\pm$ 0.61 \\
 \bottomrule\end{tabular}

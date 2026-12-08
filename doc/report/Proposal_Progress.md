@@ -1,8 +1,8 @@
 # Project progress against the proposal
 
-Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposal.pdf), current notebook, completed history-study records, and the supplied **Rubric for Project - 2026**. The main research question has been evaluated. The full set of matched ablation evaluations is not yet complete; videos are omitted by scope choice. A single percentage would obscure that distinction.
+Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposal.pdf), current notebook, completed history-study records, and the supplied **Rubric for Project - 2026**. The main research question has been evaluated. The planned controlled ablation evaluations are complete; videos are omitted by scope choice. The study is not the full factorial of every factor combination. A single percentage would obscure that distinction.
 
-**Latest status:** simulation videos are omitted by your decision. All 270 models in the controlled proposal design are trained. The compounding-error diagnostic is complete (270 cases / 27,000 steps), with [findings documented here](PushT_Compounding_Error_Findings.md). Extended matched simulator evaluations are still in progress and are not included as finished report results.
+**Latest status (8 December 2026):** the controlled proposal study is complete: **270 trained checkpoints and 13,500 matched simulator evaluations**, plus the completed **270-case / 27,000-step** compounding-error diagnostic. All results are incorporated into the editable report. Videos are omitted by your decision. See [the final findings](PushT_Final_Evaluation_Findings.md).
 
 ## Proposal commitments
 
@@ -12,14 +12,14 @@ Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposa
 | Confirm the 16 environment-state values | Complete | Eight ordered 2D block landmarks, plus two pusher-position inputs. Simulator/replay checks are documented in the expert audit. |
 | Inspect data quality and terminal rows | Substantially complete | Validation and expert-replay audit performed. Final recorded actions are retained; only unrecorded future actions are masked. Some replay mismatches and exact historical conversion provenance remain unresolved. |
 | Train-only normalization, episode-safe windows, repeat first frame | Complete | Shared dataset pipeline and validation checks; no split leakage from normalization. |
-| Five episode folds, internal validation, three seeds | Complete for the current grid | Six model/history conditions, each with 15 checkpoints: 90 completed models. Folds have 147–148 training, 17 validation and 41–42 test episodes. |
+| Five episode folds, internal validation, three seeds | Complete for the controlled design | 18 model/setting conditions, 15 checkpoints each: 270 trained models. |
 | Compare MLP, LSTM and small Transformer below one million parameters | Complete | All three trained with the common repaired BC pipeline; 35,972–76,996 parameters. They are not exactly parameter matched. |
-| Primary question: longer history versus current-state MLP | Complete for k=1 versus k=4 | Includes each architecture at both histories, including own-architecture controls. LSTM provides the most consistent positive success contrast. |
-| Held-out action prediction error | Complete for the current H=8 grid | Chunk MSE and first-action MSE saved for all 90 models. First-action MSE from an H=8 model is **not** the same as training an H=1 control. |
-| Simulator overlap and success on 50 random starts | Complete, exceeding the original count across checkpoints | All 90 models evaluated on the same starts 60000–60049: 4,500 unique model/fold/seed/start rows; no missing or duplicate rows. There are 50 unique initial states, not 4,500 independent initial states. |
-| History ablation k=1,2,4,8 | Training complete; extended evaluation pending | All four histories trained; k=1/4 task results complete, k=2/8 matched task outcomes not yet incorporated into the report. |
-| Prediction-horizon ablation H=1 versus H=8 | Training complete; controlled evaluation pending | The matched H=1 condition at k=4/dropout=0.1 is trained. Historical H=1 outcomes remain a confounded earlier comparison. |
-| Dropout on versus off | Training complete; controlled evaluation pending | All dropout-off models at k=4/H=8 are trained; matched simulator outcomes are still being evaluated. |
+| Primary question: longer history versus current-state MLP | Complete for k=1,2,4,8 | LSTM has the strongest consistent gains; MLP and Transformer success is non-monotonic. |
+| Held-out action prediction error | Complete | All 270 models have offline metrics; compare H settings by first-action MSE, not unlike chunk averages. |
+| Simulator overlap and success on 50 random starts | Complete | 13,500 evaluations; exact expected grid verified with no missing/duplicate pairs. Fifty unique starts are shared across conditions. |
+| History ablation k=1,2,4,8 | Complete | All three architectures evaluated at all four histories, with H=8/dropout=0.1 fixed. |
+| Prediction-horizon ablation H=1 versus H=8 | Complete at k=4/dropout=0.1 | Matched H=1 control and H=8 reference evaluated with one action executed per replan. |
+| Dropout on versus off | Complete at k=4/H=8 | Dropout=0 and dropout=0.1 evaluated; effects differ by architecture. |
 | Compounding error against rollout horizon | Complete | 270 held-out diagnostic cases and 27,000 steps. TF/free command errors, keypoint path drift and replay calibration are incorporated into the report. Does not establish a quadratic law. |
 | Simulation videos | Omitted by scope decision | Not scheduled, as requested on 7 December 2026. |
 | Share code and reproducible outputs | Substantially complete locally | Notebook, local shortcuts, checkpoint hashes, protocols, caches and CSVs exist in the repository. Public delivery/submission and final author review remain to be done. |
@@ -32,16 +32,9 @@ No reinforcement learning, TD update, learned dynamics model, or block-to-goal t
 
 ## Current main result
 
-| Policy | k | Successes / 750 | Success mean ± seed SD | Mean final coverage |
-|---|---:|---:|---:|---:|
-| MLP | 1 | 7 | 0.93% ± 0.83 pp | 19.08% |
-| MLP | 4 | 4 | 0.53% ± 0.23 pp | 27.59% |
-| LSTM | 1 | 9 | 1.20% ± 0.40 pp | 17.64% |
-| LSTM | 4 | 77 | 10.27% ± 3.21 pp | 55.54% |
-| Transformer | 1 | 21 | 2.80% ± 3.02 pp | 27.63% |
-| Transformer | 4 | 47 | 6.27% ± 3.63 pp | 41.96% |
+The [final evaluation findings](PushT_Final_Evaluation_Findings.md) contain all 18 model/setting outcomes. LSTM k=8 has the highest observed success mean, **11.87% ± 3.21 pp (89/750)**, versus MLP k=1 at **0.93% ± 0.83 pp (7/750)**. Its paired gain is **10.93 ± 3.06 pp** versus that baseline, positive in all three seed averages. The gain over LSTM k=4 is only **1.60 ± 5.56 pp**, with k=8 lower in two seeds. Do not describe k=8 as conclusively better than k=4.
 
-Aggregate starts per checkpoint, then folds within training seed, then mean/sample SD across three seeds. Paired LSTM history gain is +9.07 ± 3.06 percentage points versus its own k=1, positive for all three seed averages. The Transformer's own-history gain is +3.47 ± 6.47 points, negative for one seed. These are descriptive results, not a significance test. Absolute task success remains low.
+The design varies history over 1/2/4/8 and tests H/dropout controls at k=4. It is not the full 720-model factorial and does not estimate all interactions. This implements the agreed controlled comparison scope; it does not claim exhaustive factor combinations. Absolute success remains low. No further training or evaluation is needed to produce the current report; new generalization tests are future work.
 
 ## Rubric mapping
 
@@ -61,12 +54,10 @@ The supplied rubric requires numbered sections 1–7, allows up to eight text pa
 
 The rubric grades the explanation and analysis; it does not specify a minimum simulator success rate. Low success can be reported honestly and analyzed. This is not a predicted grade.
 
-## Recommended finish order
+## Remaining submission work
 
-1. Review the report, author order and group number. Verify interpretations and citation details before submission.
-2. Review the completed compounding-error findings and the updated report, including replay calibration and the limitations of clock-aligned drift.
-3. Let **Evaluate proposal ablations - one cell** finish. Model training is complete; further training is unnecessary for this planned grid.
-4. Incorporate completed new results into the report. The default one-factor-at-a-time design covers each proposed factor but does not estimate all factorial interactions.
-5. Use development starts for further tuning. If changing the policy after inspecting the current final results, reserve new starts for the next final evaluation.
+1. Review the final report, interpretations, citations, AI-assistance statement, author order and group number.
+2. Verify the PDF and Overleaf package are the versions containing all 13,500 simulator evaluations and the diagnostic.
+3. Submit or share the code/report as required by the course. No further planned experiment is pending; videos remain out of scope.
 
 The report and its editable sources are in [report](report/README.md). No extra training is needed to use the current report draft.

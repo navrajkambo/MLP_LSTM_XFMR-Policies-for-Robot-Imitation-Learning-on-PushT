@@ -1,8 +1,8 @@
 {
-  "study_id": "ea0cd98eab0cf4fe",
-  "simulator_id": "ae283dd76edc2318",
-  "verified_episodes": 4500,
-  "verified_checkpoints": 90,
+  "study_id": "2d3a372cb1906eac",
+  "simulator_id": "003dcd80c0d8094a",
+  "verified_episodes": 13500,
+  "verified_checkpoints": 270,
   "missing": 0,
   "duplicates": 0,
   "aggregation": "Mean over starts per checkpoint; folds within training seed; mean and sample SD across three seeds.",
@@ -111,6 +111,85 @@
       "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/compounding/d7a2e56033a36b0f/selected_horizons.csv",
       "copy": "data/compounding_selected_horizons.csv",
       "sha256": "17250d65c1ae768df0db16f73f6749f58fbeac294c5674add4f46c52d92b14e8"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/episodes.csv",
+      "copy": "data/proposal_episodes.csv",
+      "sha256": "180338aa339ef5e943c67e447e1e468869a1f4ce4aba413b6bb96040fe324df6"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/condition_summary.csv",
+      "copy": "data/proposal_condition_summary.csv",
+      "sha256": "b4c94f0f748b1969bace26575db58816bd53ddb5b0852bf35799b165f2f4aeec"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/seed_means.csv",
+      "copy": "data/proposal_seed_means.csv",
+      "sha256": "f4609bdd13b19ccd52b0699437a5d68f969643f298b3ee83ea4303e6aed23126"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/per_checkpoint_summary.csv",
+      "copy": "data/proposal_per_checkpoint_summary.csv",
+      "sha256": "d41de3629c0234e6eb17b690ff9e6a36d1b24d2bd9782b5a99d3f462a6964b50"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/paired_seed_differences.csv",
+      "copy": "data/proposal_paired_seed_differences.csv",
+      "sha256": "45af7b3a8d892464baf43bf47750192ca06f6be46292c03312489e06f444e966"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/paired_difference_summary.csv",
+      "copy": "data/proposal_paired_difference_summary.csv",
+      "sha256": "37fdd4755f4695b1c0b1c6d91bdf2003cce12af7e9e4db6d7f1e14b5a0f70522"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/proposal_simulator_protocol.json",
+      "copy": "data/proposal_proposal_simulator_protocol.json",
+      "sha256": "32040d78f4cee2df95f1764cfce82bb91ebc114563826e12ab9bcd65b48dd2d7"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/evaluation_sources.json",
+      "copy": "data/proposal_evaluation_sources.json",
+      "sha256": "9acf3d03eedd0d9ac4c24af5c8b54c6c0277852a96bb9ab91632f5c2a0b6e0b8"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/evaluation_complete.json",
+      "copy": "data/proposal_evaluation_complete.json",
+      "sha256": "fe739032be7d4ec193b6b948a956ab2c00a6dda2c47306d1ea9fb47220f31a00"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/study.json",
+      "copy": "data/proposal_study.json",
+      "sha256": "12e0e6681dc469efca2250580c07c80b14b08dc49f342b021f694f5950321ad2"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/training_complete.json",
+      "copy": "data/proposal_training_complete.json",
+      "sha256": "0b73f63bf9c5c312619a2db53e480b3850ee89daa740c27576b26ade8464c9d3"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/offline_runs.csv",
+      "copy": "data/proposal_offline_runs.csv",
+      "sha256": "1052de809b34eb5a78dab40dbd46bad34062dda59e511364d569471ef5e91d5b"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/offline_summary.csv",
+      "copy": "data/proposal_offline_summary.csv",
+      "sha256": "6837f1d4647d3161f79e4fd204d9b90ee94e6270cc00466574d99a9a13c29a71"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/offline_seed_means.csv",
+      "copy": "data/proposal_offline_seed_means.csv",
+      "sha256": "c8195cdb8f83388489c3254217c33a58d2a5ef73445fb841b89dd9b48b47a8d9"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/offline_prediction_index.csv",
+      "copy": "data/proposal_offline_prediction_index.csv",
+      "sha256": "e67616e0ee4dfeb61935edbd52da643b03a571775f6f2e7e0d083c8b323e74a9"
     }
-  ]
+  ],
+  "core_history_study_id": "ea0cd98eab0cf4fe",
+  "verified_conditions": 18,
+  "unique_simulator_starts": 50,
+  "checkpoint_hashes_verified": true
 }

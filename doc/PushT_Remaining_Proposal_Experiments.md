@@ -1,4 +1,6 @@
-# Remaining proposal experiments
+# Proposal experiments: completed controlled study
+
+**Completion update (8 December 2026):** all 270 models and 13,500 matched task evaluations are complete, along with the 270-case compounding diagnostic. See [the final findings](PushT_Final_Evaluation_Findings.md). The instructions below describe the reproducible workflows; reruns reuse completed outputs.
 
 Simulation videos are omitted by your scope decision on 7 December 2026. The new **PROPOSAL** section in `src/PushT_Imitation_Learning.ipynb` implements the remaining ablations and a replay-referenced compounding-error diagnostic. The existing six-condition history study and its results remain available.
 
