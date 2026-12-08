@@ -1,0 +1,28 @@
+{
+  "experiment_id": "1983b089af02be87",
+  "model": "LSTM",
+  "fold": 4,
+  "seed": 0,
+  "k": 8,
+  "horizon": 8,
+  "dropout": 0.1,
+  "parameters": 63364,
+  "best_epoch": 38,
+  "epochs_run": 48,
+  "best_validation_loss": -0.6516921306469146,
+  "training_objective": "gmm_nll_per_coordinate",
+  "seconds": 73.75633144378662,
+  "normalized_mse": 0.07297526351359142,
+  "raw_coordinate_mse": 708.3972990804223,
+  "episode_mean_raw_mse": 671.6895742615683,
+  "horizon_raw_mse": [
+    137.41941442525854,
+    266.457317336864,
+    426.7975914814218,
+    606.0438431067172,
+    797.8515420037166,
+    988.8533428469005,
+    1171.2836257513356,
+    1338.551919512469
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "version": 1,
+  "design": "one-factor-at-a-time; reference k4/H8/dropout0.1",
+  "conditions": [
+    {
+      "condition": "history_k1",
+      "k": 1,
+      "horizon": 8,
+      "dropout": 0.1
+    },
+    {
+      "condition": "history_k2",
+      "k": 2,
+      "horizon": 8,
+      "dropout": 0.1
+    },
+    {
+      "condition": "history_k4",
+      "k": 4,
+      "horizon": 8,
+      "dropout": 0.1
+    },
+    {
+      "condition": "history_k8",
+      "k": 8,
+      "horizon": 8,
+      "dropout": 0.1
+    },
+    {
+      "condition": "horizon_H1",
+      "k": 4,
+      "horizon": 1,
+      "dropout": 0.1
+    },
+    {
+      "condition": "dropout_off",
+      "k": 4,
+      "horizon": 8,
+      "dropout": 0.0
+    }
+  ],
+  "models": [
+    "MLP",
+    "LSTM",
+    "Transformer"
+  ],
+  "folds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "cv_ids": {
+    "history_k1": "d783437937bd2eab",
+    "history_k2": "ad7140633dcbfaf3",
+    "history_k4": "2e61aa056721e236",
+    "history_k8": "1983b089af02be87",
+    "horizon_H1": "1de0e3fd19a7ae3c",
+    "dropout_off": "7a1fd290c911c11a"
+  },
+  "revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+  "split_hash": "ddd1e590b47dd913cc3866e733d71ff52be40d306ebc08c2597f2a457ce1926b"
+}

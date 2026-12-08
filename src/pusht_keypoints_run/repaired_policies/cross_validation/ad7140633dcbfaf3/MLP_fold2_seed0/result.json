@@ -1,0 +1,28 @@
+{
+  "experiment_id": "ad7140633dcbfaf3",
+  "model": "MLP",
+  "fold": 2,
+  "seed": 0,
+  "k": 2,
+  "horizon": 8,
+  "dropout": 0.1,
+  "parameters": 38276,
+  "best_epoch": 45,
+  "epochs_run": 55,
+  "best_validation_loss": -0.7100062724179442,
+  "training_objective": "gmm_nll_per_coordinate",
+  "seconds": 70.27946352958679,
+  "normalized_mse": 0.06758250591548844,
+  "raw_coordinate_mse": 669.7062831965234,
+  "episode_mean_raw_mse": 669.0424064843204,
+  "horizon_raw_mse": [
+    68.09330640827616,
+    176.45952777284563,
+    333.35880311724566,
+    527.2009967776067,
+    745.3822110723289,
+    972.1419810398748,
+    1195.1692918719211,
+    1405.5319204410011
+  ]
+}

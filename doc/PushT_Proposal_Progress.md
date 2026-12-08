@@ -1,6 +1,8 @@
 # Project progress against the proposal
 
-Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposal.pdf), current notebook, completed history-study records, and the supplied **Rubric for Project - 2026**. The main research question has been evaluated. The full originally proposed ablation grid and supporting demonstrations are not yet complete. A single percentage would obscure that distinction.
+Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposal.pdf), current notebook, completed history-study records, and the supplied **Rubric for Project - 2026**. The main research question has been evaluated. The full set of matched ablation evaluations is not yet complete; videos are omitted by scope choice. A single percentage would obscure that distinction.
+
+**Latest status:** simulation videos are omitted by your decision. All 270 models in the controlled proposal design are trained. The compounding-error diagnostic is complete (270 cases / 27,000 steps), with [findings documented here](PushT_Compounding_Error_Findings.md). Extended matched simulator evaluations are still in progress and are not included as finished report results.
 
 ## Proposal commitments
 
@@ -15,11 +17,11 @@ Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposa
 | Primary question: longer history versus current-state MLP | Complete for k=1 versus k=4 | Includes each architecture at both histories, including own-architecture controls. LSTM provides the most consistent positive success contrast. |
 | Held-out action prediction error | Complete for the current H=8 grid | Chunk MSE and first-action MSE saved for all 90 models. First-action MSE from an H=8 model is **not** the same as training an H=1 control. |
 | Simulator overlap and success on 50 random starts | Complete, exceeding the original count across checkpoints | All 90 models evaluated on the same starts 60000–60049: 4,500 unique model/fold/seed/start rows; no missing or duplicate rows. There are 50 unique initial states, not 4,500 independent initial states. |
-| History ablation k=1,2,4,8 | Partial | k=1 and k=4 complete; k=2 and k=8 not completed in this controlled study. Each extra history adds 45 models and 2,250 simulator episodes at the current evaluation budget. |
-| Prediction-horizon ablation H=1 versus H=8 | Partial / not controlled | Historical H=1 results exist, but several other method settings changed. A matched experiment holding other settings fixed is still needed. |
-| Dropout on versus off | Outstanding | Current study fixes dropout at 0.1. A controlled dropout=0 comparison has not been completed. |
-| Compounding error against rollout horizon | Outstanding as a direct experiment | Offline error-by-prediction-index and saved simulator trajectories exist. Neither alone establishes autonomous error growth relative to an expert/reference or a quadratic law. Define a reference and compute a time-dependent rollout/recovery measure. |
-| Simulation videos | Outstanding in the inspected source tree | No MP4 files were found under `src`. Record matched representative successes and failures; avoid choosing only the best examples. |
+| History ablation k=1,2,4,8 | Training complete; extended evaluation pending | All four histories trained; k=1/4 task results complete, k=2/8 matched task outcomes not yet incorporated into the report. |
+| Prediction-horizon ablation H=1 versus H=8 | Training complete; controlled evaluation pending | The matched H=1 condition at k=4/dropout=0.1 is trained. Historical H=1 outcomes remain a confounded earlier comparison. |
+| Dropout on versus off | Training complete; controlled evaluation pending | All dropout-off models at k=4/H=8 are trained; matched simulator outcomes are still being evaluated. |
+| Compounding error against rollout horizon | Complete | 270 held-out diagnostic cases and 27,000 steps. TF/free command errors, keypoint path drift and replay calibration are incorporated into the report. Does not establish a quadratic law. |
+| Simulation videos | Omitted by scope decision | Not scheduled, as requested on 7 December 2026. |
 | Share code and reproducible outputs | Substantially complete locally | Notebook, local shortcuts, checkpoint hashes, protocols, caches and CSVs exist in the repository. Public delivery/submission and final author review remain to be done. |
 
 ## What changed from the proposal
@@ -62,9 +64,9 @@ The rubric grades the explanation and analysis; it does not specify a minimum si
 ## Recommended finish order
 
 1. Review the report, author order and group number. Verify interpretations and citation details before submission.
-2. Record a small, predefined set of matched simulator videos showing typical successes and failures.
-3. Add a clearly defined compounding-error or recovery analysis using saved trajectories or a controlled replay reference. Keep prediction horizon and rollout time distinct.
-4. If time permits, prioritize the missing k=2/8 history conditions because they directly extend the central question. Add matched H/dropout ablations only with a declared scope and budget; otherwise disclose the reduced scope as the draft does.
+2. Review the completed compounding-error findings and the updated report, including replay calibration and the limitations of clock-aligned drift.
+3. Let **Evaluate proposal ablations - one cell** finish. Model training is complete; further training is unnecessary for this planned grid.
+4. Incorporate completed new results into the report. The default one-factor-at-a-time design covers each proposed factor but does not estimate all factorial interactions.
 5. Use development starts for further tuning. If changing the policy after inspecting the current final results, reserve new starts for the next final evaluation.
 
 The report and its editable sources are in [report](report/README.md). No extra training is needed to use the current report draft.

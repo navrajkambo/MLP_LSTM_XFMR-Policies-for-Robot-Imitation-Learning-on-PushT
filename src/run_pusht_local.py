@@ -7,23 +7,30 @@ from pathlib import Path
 
 SIM_IDS = {"sim-settings", "sim-helpers", "sim-run", "sim-summary"}
 SHORTCUT_IDS = {"runtime-colab", "local-run-shortcut", "local-evaluate-frozen", "local-evaluate-cv",
-                "local-compare-execution", "local-history-train", "local-history-evaluate"}
+                "local-compare-execution", "local-history-train", "local-history-evaluate",
+                "local-proposal-plan", "local-proposal-train", "local-proposal-evaluate", "local-proposal-compounding"}
 
 
 def local_run_plan(notebook, mode):
     # Accept old local shortcut names without exposing another policy configuration.
     mode = {"repair": "train", "all": "train"}.get(mode, mode)
-    if mode not in ("train", "evaluate", "evaluate_cv", "history_train", "history_evaluate"):
+    if mode not in ("train", "evaluate", "evaluate_cv", "history_train", "history_evaluate",
+                    "proposal_plan", "proposal_train", "proposal_evaluate", "proposal_compounding"):
         raise ValueError('Unknown local workflow mode.')
     cells = notebook["cells"]
     first_training_section = next(i for i, c in enumerate(cells) if c.get("id") == "1e7a2722")
-    if mode in ("history_train", "history_evaluate"):
+    if mode in ("history_train", "history_evaluate") or mode.startswith('proposal_'):
         common = [c for i, c in enumerate(cells) if i < first_training_section
                   and c["cell_type"] == "code" and c.get("id") not in SHORTCUT_IDS]
         lookup = {c['id']: c for c in cells}
         extras = ['cv-settings', 'cv-helpers', 'sim-settings', 'sim-helpers',
-                  'history-settings', 'history-helpers',
-                  'history-train' if mode == 'history_train' else 'history-simulate']
+                  'history-settings', 'history-helpers']
+        if mode.startswith('proposal_'):
+            extras += ['proposal-settings', 'proposal-helpers',
+                       {'proposal_plan':'proposal-plan', 'proposal_train':'proposal-train',
+                        'proposal_evaluate':'proposal-evaluate', 'proposal_compounding':'proposal-compounding'}[mode]]
+        else:
+            extras += ['history-train' if mode == 'history_train' else 'history-simulate']
         if any(identifier not in lookup for identifier in extras):
             raise RuntimeError('Notebook is missing history-study cells; reload the updated notebook.')
         return common + [lookup[identifier] for identifier in extras]
@@ -31,6 +38,7 @@ def local_run_plan(notebook, mode):
                 if c["cell_type"] == "code"
                 and c.get("id") not in SHORTCUT_IDS
                 and not c.get("id", "").startswith("history-")
+                and not c.get("id", "").startswith("proposal-")
                 and (mode == "train" or i < first_training_section or c.get("id") in SIM_IDS)]
     required = SIM_IDS | {"runtime-local", "runtime-dependencies", "d689b0c9", "e06c901b",
                           "df5c00d3", "cf043e72", "c18de6f3", "gmm-definitions",
@@ -48,6 +56,8 @@ def run_notebook_locally(notebook_path, mode="train", shell=None):
     evaluate: existing frozen LSTM GMM checkpoint, no training, starts 40000..40049.
     evaluate_cv: frozen completed CV checkpoints, no training, starts 50000..50049.
     history_train/history_evaluate: matched model-by-history experiment, separate stages.
+    proposal_plan/proposal_train/proposal_evaluate: remaining controlled ablations.
+    proposal_compounding: held-out replay-referenced rollout diagnostic, no training.
     Outputs appear under the calling shortcut cell; existing saved outputs are not rewritten.
     """
     mode = {"repair": "train", "all": "train"}.get(mode, mode)
@@ -70,7 +80,10 @@ def run_notebook_locally(notebook_path, mode="train", shell=None):
         raise RuntimeError("A local shortcut is already running.")
     print(f"LOCAL {mode.upper()}: {len(cells)} cells; Colab setup skipped.")
     print("Interrupt the kernel to stop. Outputs and errors appear here.")
-    if mode in ("history_train", "history_evaluate"):
+    if mode.startswith('proposal_'):
+        print('Remaining proposal experiments: controlled ablations and replay-referenced drift; no videos.')
+        print('Compatible completed models/results are reused; no full factorial grid is scheduled.')
+    elif mode in ("history_train", "history_evaluate"):
         print("Observation-history study: MLP k=1 is the baseline; shared HISTORY settings define the grid.")
         print("Train missing conditions and reuse matching runs." if mode == "history_train" else "Evaluate saved history-study checkpoints; NO training.")
     elif mode == "evaluate_cv":
@@ -95,6 +108,11 @@ def run_notebook_locally(notebook_path, mode="train", shell=None):
             if mode in ("history_train", "history_evaluate") and cell_id == "history-settings":
                 shell.user_ns.update(RUN_HISTORY_TRAINING=mode == "history_train",
                                      RUN_HISTORY_SIMULATION=mode == "history_evaluate",
+                                     RUN_CROSS_VALIDATION=False)
+            if mode.startswith('proposal_') and cell_id == 'proposal-settings':
+                shell.user_ns.update(RUN_PROPOSAL_TRAINING=mode == 'proposal_train',
+                                     RUN_PROPOSAL_EVALUATION=mode == 'proposal_evaluate',
+                                     RUN_COMPOUNDING_ANALYSIS=mode == 'proposal_compounding',
                                      RUN_CROSS_VALIDATION=False)
             if mode == "evaluate_cv" and cell_id == "sim-settings":
                 shell.user_ns.update(

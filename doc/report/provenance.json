@@ -6,6 +6,11 @@
   "missing": 0,
   "duplicates": 0,
   "aggregation": "Mean over starts per checkpoint; folds within training seed; mean and sample SD across three seeds.",
+  "compounding_protocol_id": "d7a2e56033a36b0f",
+  "verified_diagnostic_cases": 270,
+  "verified_diagnostic_steps": 27000,
+  "distinct_diagnostic_starts": 15,
+  "maximum_replay_recording_observation_rmse": 0.0002042437117779,
   "sources": [
     {
       "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/offline_summary.csv",
@@ -76,6 +81,36 @@
       "source": "doc/PushT_Execution_Comparison_summary.csv",
       "copy": "data/PushT_Execution_Comparison_summary.csv",
       "sha256": "02bcb303c0d75e47a468a02992fc281b09df83e1687eb11c4649a315d89fab03"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/compounding/d7a2e56033a36b0f/protocol.json",
+      "copy": "data/compounding_protocol.json",
+      "sha256": "3cd6a4e2912a37c1911ba1cb40c338c05e4f4fe7039f06d2d1b1910cb7d202a7"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/compounding/d7a2e56033a36b0f/analysis_complete.json",
+      "copy": "data/compounding_analysis_complete.json",
+      "sha256": "0d82213f7ba540ab59f7e2276f49bd9993a4f5bef0dd3a006ff170fcfff43279"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/compounding/d7a2e56033a36b0f/steps.csv",
+      "copy": "data/compounding_steps.csv",
+      "sha256": "b9b1379bf00f7e9c5105eb52092614edae03db552c8abe86bcc46d9cd007d677"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/compounding/d7a2e56033a36b0f/seed_curves.csv",
+      "copy": "data/compounding_seed_curves.csv",
+      "sha256": "ed47a7a08bbf3bd46a13051063a35db9d72af680b76cc9f63c5b20681577646b"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/compounding/d7a2e56033a36b0f/error_by_rollout_step.csv",
+      "copy": "data/compounding_error_by_rollout_step.csv",
+      "sha256": "72a723b69f4e2993550ffe78eb220634e42446fd4ba2a1d8d6a538df7935a2a1"
+    },
+    {
+      "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/compounding/d7a2e56033a36b0f/selected_horizons.csv",
+      "copy": "data/compounding_selected_horizons.csv",
+      "sha256": "17250d65c1ae768df0db16f73f6749f58fbeac294c5674add4f46c52d92b14e8"
     }
   ]
 }

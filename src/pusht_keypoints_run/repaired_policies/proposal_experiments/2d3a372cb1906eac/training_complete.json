@@ -1,0 +1,2233 @@
+{
+  "study": {
+    "version": 1,
+    "design": "one-factor-at-a-time; reference k4/H8/dropout0.1",
+    "conditions": [
+      {
+        "condition": "history_k1",
+        "k": 1,
+        "horizon": 8,
+        "dropout": 0.1
+      },
+      {
+        "condition": "history_k2",
+        "k": 2,
+        "horizon": 8,
+        "dropout": 0.1
+      },
+      {
+        "condition": "history_k4",
+        "k": 4,
+        "horizon": 8,
+        "dropout": 0.1
+      },
+      {
+        "condition": "history_k8",
+        "k": 8,
+        "horizon": 8,
+        "dropout": 0.1
+      },
+      {
+        "condition": "horizon_H1",
+        "k": 4,
+        "horizon": 1,
+        "dropout": 0.1
+      },
+      {
+        "condition": "dropout_off",
+        "k": 4,
+        "horizon": 8,
+        "dropout": 0.0
+      }
+    ],
+    "models": [
+      "MLP",
+      "LSTM",
+      "Transformer"
+    ],
+    "folds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "cv_ids": {
+      "history_k1": "d783437937bd2eab",
+      "history_k2": "ad7140633dcbfaf3",
+      "history_k4": "2e61aa056721e236",
+      "history_k8": "1983b089af02be87",
+      "horizon_H1": "1de0e3fd19a7ae3c",
+      "dropout_off": "7a1fd290c911c11a"
+    },
+    "revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+    "split_hash": "ddd1e590b47dd913cc3866e733d71ff52be40d306ebc08c2597f2a457ce1926b"
+  },
+  "checkpoints": [
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold0_seed0\\best.pt",
+      "sha256": "031b1932e0239ea481a56c1c1b5bd8537131136c58ea009f3e82da8bd93b5957"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold0_seed0\\best.pt",
+      "sha256": "cf355f214884e169cf5b3604554974c6fc9087e60cda42b80dfa4c39f568fa6c"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold0_seed0\\best.pt",
+      "sha256": "2daea6d338b43ea334721b34b086e573c5da1044a2f8c81d9338a9598cc4bf6b"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold0_seed1\\best.pt",
+      "sha256": "227f0769093c1cbbc01be2a64ddf2a99c1d8f231dda715fc891d5a4ea9a9179b"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold0_seed1\\best.pt",
+      "sha256": "ab46e125bf0e5e94bea9dbf8c3cdd7bb022d8df7f93f170da22e05472626db8b"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold0_seed1\\best.pt",
+      "sha256": "5b8f9511bb91783e4bd30932111d7795b973150522cc0982b139cea95e43290c"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold0_seed2\\best.pt",
+      "sha256": "d143187b55594bc531696bb158e19a4a4b23201f3a3b0b7900efaba711960f2e"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold0_seed2\\best.pt",
+      "sha256": "effa0330a0d7ef70278ef3c1e05f09d12c4aeb03c02af71ae2f51e5619ba8d0a"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold0_seed2\\best.pt",
+      "sha256": "1f3a8d15bfc1efec4fc5ab168a5159443e609adcb6dfbe8243728c34c2ec65a7"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold1_seed0\\best.pt",
+      "sha256": "1df01b67dd936a2e95b19d63d30e77737414a5a0b41607140fe7707e9b9e8e26"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold1_seed0\\best.pt",
+      "sha256": "6069114411fc87fb00daee66ace7140f121d4efcad1fd17f4a154be6b2d1ab54"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold1_seed0\\best.pt",
+      "sha256": "7a120e172d61cdc9dbd26873fa02ca7841bed116426b8e2edb513b28ddbbaa51"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold1_seed1\\best.pt",
+      "sha256": "19be5274ead99ab7a3e1f5b7e95cf2b9ff3a72d55f050c9cc310dbf65acc8186"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold1_seed1\\best.pt",
+      "sha256": "7576339cbac6c7bbced3f6de331ea5b0a0ce5087303e8e01532c1e1d52314d7f"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold1_seed1\\best.pt",
+      "sha256": "eee97d7cf0be021c060e2cae58e5f87e40647e4a2bedd92840a372fad0846f06"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold1_seed2\\best.pt",
+      "sha256": "f37fd556a1d84ac7cea4d558566d6d6a51857141545da4277a82ea3dde2e625a"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold1_seed2\\best.pt",
+      "sha256": "7531cb7260bc90e0203a0873b3842b1ca54da0f3172a68719e2e96f9db65fc0b"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold1_seed2\\best.pt",
+      "sha256": "625202f749dcc8a3dddcd1c011291602f311fc90059610c9eca8913b194f5251"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold2_seed0\\best.pt",
+      "sha256": "4a8911e643ab3dd9e70697ee6514de07c387d6d00d0f1541f2f55046d0a79a73"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold2_seed0\\best.pt",
+      "sha256": "282c772262a4e636b249b138915e5a9effe9d562cae4898cb225f9e0e4d5d643"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold2_seed0\\best.pt",
+      "sha256": "63ae48d6c41b0eaadc9398184ea896253d31404ca3c0c4059692cdfc5ab1d3ec"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold2_seed1\\best.pt",
+      "sha256": "11b1eef4e84fa52c4cf8abdbb58edf9df0289213ddf97471e42d888f5a35329f"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold2_seed1\\best.pt",
+      "sha256": "f27dcbd8105f020611c3cfc7cc924a285387e10d4af2dec954b169e61a2625b2"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold2_seed1\\best.pt",
+      "sha256": "a307b35b99e8d9947ada89f17358df973ab468e8d7490b55041ddc66c3eab515"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold2_seed2\\best.pt",
+      "sha256": "581da236176019262ce368e3dda2fb9746ac18716daa68c8e72bb255690dcb4d"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold2_seed2\\best.pt",
+      "sha256": "486527915dc6def72705b389324ad124d2edbd2e5a2158fa2d0bfea8795678e5"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold2_seed2\\best.pt",
+      "sha256": "b8187417d3d2a7e941ec1b1affe3efd3fb826f0840d36a57d0e52b36e3d85ca8"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold3_seed0\\best.pt",
+      "sha256": "a82af422710f8d33bef6afaf3f1c8a742ba915a5534cb2a27eda6bbd571b6d1e"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold3_seed0\\best.pt",
+      "sha256": "881bfe6924752ca0c18e3ca73adc8cb204d1b39b9018161f5ef683ad32156438"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold3_seed0\\best.pt",
+      "sha256": "7b3be59cb12a58d6d067145c73ec61d1730d42631443a31ad9b786cb48d66771"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold3_seed1\\best.pt",
+      "sha256": "64561d13543198e0d931a554d20901026ea04be8bad066f32e077a69ae112474"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold3_seed1\\best.pt",
+      "sha256": "d89eb1ffe49b2c472658a5518d38502a3b2bba568e05d539643fbf22f6be8104"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold3_seed1\\best.pt",
+      "sha256": "5fe39880e11f4aa65893507a4e8509b9a95cb01667f549a15190c0b5262f1bca"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold3_seed2\\best.pt",
+      "sha256": "a44df07eea78495c8f40e0d78350703eedf6576bd8739c117dd39186848e6dd7"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold3_seed2\\best.pt",
+      "sha256": "524f5fe15c7b6bed8fcbaebd7b6fe32dc14171a2ac0a48df396d956f76e85ff3"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold3_seed2\\best.pt",
+      "sha256": "b1cb4b96254c984f1899264316a596ac3bd357ab61dcdf3560ca579c7adc867c"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold4_seed0\\best.pt",
+      "sha256": "e7971f93be1080170712d1955ad27702308fa772f5042d19b62f3fb0856b08ce"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold4_seed0\\best.pt",
+      "sha256": "389ff7bf090cb84ece1a66c22d5016ee0296796584406dbc103827ce7d5b31e4"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold4_seed0\\best.pt",
+      "sha256": "44ecc2de010d0be8533f20e4a8956c8070d1d305c4689fe9e854d10c0676d2fa"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold4_seed1\\best.pt",
+      "sha256": "a580f551b44a3a21fbbe4a8dbb8fafecb256e135676b5ac8e1c0b482089f4be4"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold4_seed1\\best.pt",
+      "sha256": "5c450efd6c81705c0ecef111521d282e9580cb514766597933daf5b5a2e6f3c6"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold4_seed1\\best.pt",
+      "sha256": "e7e5d5f4f0de33dff510c5ec5afeedae087f6baa7d4991057ff41eab15dc4fad"
+    },
+    {
+      "condition": "history_k1",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\MLP_fold4_seed2\\best.pt",
+      "sha256": "08e8745208b5aff3dc2e51aa3ed7a0035e164df572018921580000979ef88bfa"
+    },
+    {
+      "condition": "history_k1",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\LSTM_fold4_seed2\\best.pt",
+      "sha256": "eb8430ad57d47bef74193e057a792e77451b2eb89da714f196e0709f197c7a83"
+    },
+    {
+      "condition": "history_k1",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\d783437937bd2eab\\Transformer_fold4_seed2\\best.pt",
+      "sha256": "c8032cea966cf9bb8cb14495b713abca9110a25125f982088acec2efff8b4add"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold0_seed0\\best.pt",
+      "sha256": "a65cae90a71be51622891b512fb93e38ce0d197e3fb8a6c2c716e84884d8c2de"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold0_seed0\\best.pt",
+      "sha256": "48229e945d5846e02d39700e5a2dff6c3ad72f0d50d4cda56260b469205e6207"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold0_seed0\\best.pt",
+      "sha256": "2785d3e679ec3922405ef1df598098549563a6f304ac3d5b165a876a313eb156"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold0_seed1\\best.pt",
+      "sha256": "6c47bedee71d77f49cce8bc8daf7235fbc07cc2ce5682cc0c96d7dc4a5f07762"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold0_seed1\\best.pt",
+      "sha256": "a80d031316a246aa2f362b8627771ad27975b188fe83307f1c2d9e295f0d6df2"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold0_seed1\\best.pt",
+      "sha256": "86f40fb20d57e6ebe140f46a54cf278d2a0972504ee97a970bc356d16b80126c"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold0_seed2\\best.pt",
+      "sha256": "fafd0c01a884d1df27139ef02f261efb7ff97c12a461aede14d5c714cbbda020"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold0_seed2\\best.pt",
+      "sha256": "fe04ece3487e051b63448351dc4ceadb68d56618ff3eed157a66ba8a8ac46ca1"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold0_seed2\\best.pt",
+      "sha256": "5b23eaa8e4335c75cb9f62852751a0d1dd4fa99223f5b24e38d5cf3c1db9b373"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold1_seed0\\best.pt",
+      "sha256": "a3824899b363c0f197c83d4cc82c1b29a7c8d37693f665db25212f674f1a9d51"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold1_seed0\\best.pt",
+      "sha256": "57e4818a89aff713ccf030e0d0c4847dd8cb9ddd88f188524f0aa0e526f6dc23"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold1_seed0\\best.pt",
+      "sha256": "e1c3a0af1922778f28da35e1f6ab56434e233e8f7638b1414ff4095731d3cd19"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold1_seed1\\best.pt",
+      "sha256": "4d90121e01f12c5c8db77ec61531edc9012457334c7b7e97f5c5d4986176a8a0"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold1_seed1\\best.pt",
+      "sha256": "477fb2c78e5897016969c6d16307bcb070c9b1cb63810e645d4a5b7eff9e2439"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold1_seed1\\best.pt",
+      "sha256": "b1ebe8a9ec9847e36b305211345224c98f201cd50971acd990adef0e963c0dc6"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold1_seed2\\best.pt",
+      "sha256": "07ad60d979e4d9d3f022c9e8448f2df034e611a83a5010d3706ab2cfea038079"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold1_seed2\\best.pt",
+      "sha256": "d0df1a39af5a5e986a54b10a6ef6e9bbe08dca8bb0359c5ee35944b0eedd225b"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold1_seed2\\best.pt",
+      "sha256": "11cc6dd930482979b78bdd7bc17f9339b4d72fbf7b08cfd5797ac4cee16fa0b0"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold2_seed0\\best.pt",
+      "sha256": "e28d385b47529931a9260b76fa791ae35ae7b85ebcced2aaf478679850fbe9ad"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold2_seed0\\best.pt",
+      "sha256": "8e186ddb1a3a2af863f450b23a01903d1362289d90ef9cfec4e8dcf622a21556"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold2_seed0\\best.pt",
+      "sha256": "b01f0f9828d40696695b709112a3161051c8a817cd9808b872a12e0550fb778b"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold2_seed1\\best.pt",
+      "sha256": "1eebe42a0d171bbda28103b63c123f16d332a9848db48de7802499f27e6fd140"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold2_seed1\\best.pt",
+      "sha256": "c9e910ace3292454ab4a6a3312073af572743e5345a467036677844a51c7bdeb"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold2_seed1\\best.pt",
+      "sha256": "e2f8c52290df8bab017b7098f441152f1377e441d4fc67845c5d4833c2ace547"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold2_seed2\\best.pt",
+      "sha256": "47b254c018f45923699f75c152db1c055372597f370ebca3a43988738d6e8952"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold2_seed2\\best.pt",
+      "sha256": "f4ec2d0c8f7a84356eaeaec7d9290bf63cf2c5f7baf0f929c83a84b4e105536e"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold2_seed2\\best.pt",
+      "sha256": "bd16a250f3d5b25a6c14bee3615ccd175064c4716820d1e579dc61a54a717c13"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold3_seed0\\best.pt",
+      "sha256": "128cc0fcb316d707299a652ca2c97950702b970f08f67e8bf04094ff6eabeda8"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold3_seed0\\best.pt",
+      "sha256": "e5e952ee622757ee5faf39b498cb51e9ebd216c565028031cdb7868fcff78493"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold3_seed0\\best.pt",
+      "sha256": "90263d250480c201f7587a0426b760686da80f3c243cdfa0388d2f7abd5cac7a"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold3_seed1\\best.pt",
+      "sha256": "24392bc5822d76b7168256e329b03e5a4dbb2b1f7447990348cc5c2f4f31e2bf"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold3_seed1\\best.pt",
+      "sha256": "fdf1847a6c219178cab7017b44a0efa4be7a388c0874612a8898be2fb26716d1"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold3_seed1\\best.pt",
+      "sha256": "92ba67953efe6e456ec0b6aea18091daaa5abfad5c5bdf6c91658f3feb57a12d"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold3_seed2\\best.pt",
+      "sha256": "c455fd5d123b184ba3da9b8162b8a1ca206f2da0c70fe76c80209054110793ba"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold3_seed2\\best.pt",
+      "sha256": "ea04781187f71b9ed62c127c604b246f58a8c23b6627b73e5a9bf4c579003cf5"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold3_seed2\\best.pt",
+      "sha256": "e795e010f979d7670019de92103454feb921ada4a2ba57512b1eac8bc880fade"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold4_seed0\\best.pt",
+      "sha256": "4fd6d6a03ff6f26a5719bf723ca9bb8f716e6deac6f438bbfa3c64608567939d"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold4_seed0\\best.pt",
+      "sha256": "124174fe00d7732f15483c129dd5db1b03289431f32cbab7e70edc5b4a245c2c"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold4_seed0\\best.pt",
+      "sha256": "ba9c5844112d0f107b0c6e673c71c918282fbd686b3888179ab495499238a30e"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold4_seed1\\best.pt",
+      "sha256": "c170d71d7b0e58c1b82cc32b587e14c4918be9ebeac360a67775c7b3d8f4305d"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold4_seed1\\best.pt",
+      "sha256": "d5d2b8d670e172e033b64098ab770ad259e76792eb0e34c8180c4e68e2e3cfab"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold4_seed1\\best.pt",
+      "sha256": "5faf3cea63a36f7ff4b4f01a23e31b2af4a09de6da84ff038978b793c339414c"
+    },
+    {
+      "condition": "history_k2",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\MLP_fold4_seed2\\best.pt",
+      "sha256": "13cc4e6b0eafb7913a4a4fe897e4e5d55918e98bc62cc51fd828e2c1d17b5212"
+    },
+    {
+      "condition": "history_k2",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\LSTM_fold4_seed2\\best.pt",
+      "sha256": "e1ee1b9dd16168bee0fe35933c35f21ac09981091e3f93a0d44b03ff8e310a2d"
+    },
+    {
+      "condition": "history_k2",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\ad7140633dcbfaf3\\Transformer_fold4_seed2\\best.pt",
+      "sha256": "6812ac9aabf6f5bdf00bd9031372cb6edafa7cdf44c88d8da32738af3b33d57f"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold0_seed0\\best.pt",
+      "sha256": "851943407f3e3a3fa117b3b93298cf4716e17d18a2bd42cba234e62921f333be"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold0_seed0\\best.pt",
+      "sha256": "5dcb07eeb8a3c4d07d344f333c9c50c3883b51dbfe7663da9e2b7e74fa45bce4"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold0_seed0\\best.pt",
+      "sha256": "0cd5dfa755243a0ba4b7d69000e4a39bf78fc1c10ef7af64fbde46d4774d23ad"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold0_seed1\\best.pt",
+      "sha256": "09a5891d8fd1600787fcd2fa0cb962ace90ec4d3c7ed3d2dede88bf825efe4c2"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold0_seed1\\best.pt",
+      "sha256": "ae6c77d7f540927c57f0794d5ac91b5a40a9247ef65b15a59cc5b81d1c27ec86"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold0_seed1\\best.pt",
+      "sha256": "bd7b91b18c9b20dde19bee7b04eaecc498eb69d00f43e3e4eb6a5f68e738c9d1"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold0_seed2\\best.pt",
+      "sha256": "9cdd7b2234bd5f528b16e4b74e6ac57ba85b97e69de4bd9588a586cd2e7cebd1"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold0_seed2\\best.pt",
+      "sha256": "90545c5aa89f73f19ff4a985ad8a75b9fe243fc02d4e8bde26f72f69efbbcdd1"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold0_seed2\\best.pt",
+      "sha256": "a4077a6539d1afcf3ab45ed3d8ff3476784160174e2c0a3814315c71c8a251f1"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold1_seed0\\best.pt",
+      "sha256": "598562119689aa7dfe6f83714cdc7c2811cc1c402bb8e490c848913a273199aa"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold1_seed0\\best.pt",
+      "sha256": "8d293053ca12ed4556f8d30a643ea560314655826d050bc1f6652a617b2e9a51"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold1_seed0\\best.pt",
+      "sha256": "28c3cdaea6aacdef8cb9c000b534aa1ec9f3aef3d37bcaede9eb7d2e1ed5f673"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold1_seed1\\best.pt",
+      "sha256": "672fb46b430207f86c9693cb7cb7f453ccd32314516879713888978e70de95ed"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold1_seed1\\best.pt",
+      "sha256": "722fb6b4e525f0a5d024cc5ec987317078e7b7dfb3df7d1f0b93f626f1438b52"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold1_seed1\\best.pt",
+      "sha256": "70b21197a5501680f0845c44bb0208511cbcd7ea5155ee91bfed1dc5da5ecc79"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold1_seed2\\best.pt",
+      "sha256": "7cc4dc7c8a1850296015d378cae6cffeac04a1beb2076ba11d72465a5cb94272"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold1_seed2\\best.pt",
+      "sha256": "d778ca080b084a52f9916eed1fc8a70642a18d38bfb35d4ca8363e4b2f58b4bf"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold1_seed2\\best.pt",
+      "sha256": "c7f2a0ebf63cc3e6b25b09dd5039cf71d6fbec57c8d8d138ede3a6ec26bbba34"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold2_seed0\\best.pt",
+      "sha256": "e293957502d58e70c9db26799c6cddce35722fd943492d2a50e33de177232fd4"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold2_seed0\\best.pt",
+      "sha256": "2dcd00afd6b5affdc2f19efef2d7cea6b736a46471be6f7b1148908191492887"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold2_seed0\\best.pt",
+      "sha256": "84b63e033f4585752f257a8fe217f6f1a8c4a26897c0b0acfbd6771f3903d75e"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold2_seed1\\best.pt",
+      "sha256": "9f52521c861fc8023735421f79316c0430ba603ba9af02d3262e0fc9f1fd59cc"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold2_seed1\\best.pt",
+      "sha256": "fb9392f8216fb3526cf4f628cb4213e276d57daa45464ef88ddfac983272c278"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold2_seed1\\best.pt",
+      "sha256": "eab2b7cd188d918094e24f11aa3330482ef38f05488cae47e9aa5e912ca2900c"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold2_seed2\\best.pt",
+      "sha256": "9f01246552e5f2b7a5bd436fbf47dc8dc4611cf4ade4cb3fc31f604ba5e90909"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold2_seed2\\best.pt",
+      "sha256": "0e654fad51ff1f99b2fd21aee75da41daee470d995bc19b776462e6470682f83"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold2_seed2\\best.pt",
+      "sha256": "aa34cb9af03031b5912fc1360f3e4633f9be25637bad9fedc8fcb8ff13505731"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold3_seed0\\best.pt",
+      "sha256": "be9a2695808aebe64583f6400d3df82f8cd2ed13034872134065c53f69a264e1"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold3_seed0\\best.pt",
+      "sha256": "c97cf152c64c74e5316ff74fdd9323bf06705be9c6b1089df84027d1739fa8ea"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold3_seed0\\best.pt",
+      "sha256": "4fcb9b02d685cd55fe15f9fec72fc178f74ecb0590967882f57c02a90c89b4c4"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold3_seed1\\best.pt",
+      "sha256": "a1e7f4e010adc1cae4899ac5d8f441c3df1aadca7e6944db5ea6b831a597f068"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold3_seed1\\best.pt",
+      "sha256": "896ee40bb2025eb72c995224057468c9bcd8b3306300ca3c183dfbb4573aa1c5"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold3_seed1\\best.pt",
+      "sha256": "b53cc63691365d62a47a3f6c143d6d7659b2a058e7fc93c9067b46c1c963982b"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold3_seed2\\best.pt",
+      "sha256": "b0a917658bf3a20c74a66b36905ce2a2b9062df4288d10784392d837ba99109c"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold3_seed2\\best.pt",
+      "sha256": "93b55a300c7c226c7ff5ca9507c56b56be6b335e2913764631969bbf5604c064"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold3_seed2\\best.pt",
+      "sha256": "ab186444a57e2c2e9455f1485ade6b2ccddbb92c8a172474e7f67e650ade2368"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold4_seed0\\best.pt",
+      "sha256": "af78bd794b8679294791f183a459c18c2f3f5fc5010047af37e51590da3462f8"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold4_seed0\\best.pt",
+      "sha256": "114d69025e59db5cc217b17eb27029bd11ef5ca6954d58dad6b91f887a790b43"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold4_seed0\\best.pt",
+      "sha256": "6752d43dcbd50f87f0a894607dd926202ca474a5f57a0840cfb09e390571035f"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold4_seed1\\best.pt",
+      "sha256": "b6d66bcfebe41fdfdfae394b5493dbde2778f52b22568d09f52444992e454846"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold4_seed1\\best.pt",
+      "sha256": "f236e1ea7c65d7445ffc76154fcb06a1e9dcdb00d738f9b2c213bf9576841b11"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold4_seed1\\best.pt",
+      "sha256": "faef539e655958031d07687e34aaa85a630a92485a30e04ead984dc85f69870c"
+    },
+    {
+      "condition": "history_k4",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\MLP_fold4_seed2\\best.pt",
+      "sha256": "9c6ab83c26c90380bffbec84dfed55d1a7613cbae6843c58b34f6f9bb4c68a9e"
+    },
+    {
+      "condition": "history_k4",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\LSTM_fold4_seed2\\best.pt",
+      "sha256": "bc862c511e8a8fa2ec2e335897376853ab1d105bd1af126d43881071b4d91d68"
+    },
+    {
+      "condition": "history_k4",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\2e61aa056721e236\\Transformer_fold4_seed2\\best.pt",
+      "sha256": "f1a528956ff5299091e0167d3fcea51048940c1b88bafc5ff9a9ef32bb82e428"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold0_seed0\\best.pt",
+      "sha256": "965e27e3ecc43862cbe22a9dbb9baf7d2aae61f0546b736d7a8a6bee8dee069f"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold0_seed0\\best.pt",
+      "sha256": "c6b13e31b76f5497ab7cd4730d949861b85a5cd0e10556e51717029762caf7a8"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold0_seed0\\best.pt",
+      "sha256": "1a84971a5dddbe5f7015791197821d90c9ce554ab7e7ddc906dc694ab2b8eb1d"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold0_seed1\\best.pt",
+      "sha256": "56286bcc4a8fbbd8d930d73343b6ccbafaad7b7f56c6397eafb1f1a95f3e6055"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold0_seed1\\best.pt",
+      "sha256": "6a0f2704f451e69e696733e23aa0c39c3776db897e3d5ead581a5097d11d6611"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold0_seed1\\best.pt",
+      "sha256": "a0f8546b99c28ff657d732889e23493b4b27f3666898582eb4d5ec9c90e385f1"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold0_seed2\\best.pt",
+      "sha256": "84b842385a086f6394e0139a1ad60657f1082725628eaba6c36be582db089d45"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold0_seed2\\best.pt",
+      "sha256": "c6702425cea3cf9c532cc81a6b4b682c41fc33d158d5786863e3eedad1190b6b"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold0_seed2\\best.pt",
+      "sha256": "cf82f79df60a4989feaebd08cf15ec301e94cbe60ab36849914ad28aa615beef"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold1_seed0\\best.pt",
+      "sha256": "e7357254ce62ab7591b4c3667c217c1d090872c8ba5af8332185b91dc90f2ae7"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold1_seed0\\best.pt",
+      "sha256": "94f9efe263e89c1ade4ce52eac168c33e0d0c41f70c024396fc88361018165f0"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold1_seed0\\best.pt",
+      "sha256": "b75aaa7c31c5773c7dba5c74eed9d8a4f5ecd8d13f816fb9c1e1159965491e91"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold1_seed1\\best.pt",
+      "sha256": "a06eeef05ee22d70497bf0de39dba13500223730508cd8a983269851fb02ed53"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold1_seed1\\best.pt",
+      "sha256": "0282719866ddda8a63abd1de0293338968f272dc452ab4671b966ff8c7173e53"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold1_seed1\\best.pt",
+      "sha256": "f5afd4f30beba0eaeaa7dafbc62b5bf0a8c938db7d9f16c4f75ec4ea7e4e80e1"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold1_seed2\\best.pt",
+      "sha256": "e1cc3af13790b9e154997fd640c086e434232d39d34c0fe88d46b08486b725cb"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold1_seed2\\best.pt",
+      "sha256": "6d4114bf763091655371ddbf69057c42221d70aa1600e7cc6c8bdc2cc235f38d"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold1_seed2\\best.pt",
+      "sha256": "2b93ada057928515ea765c4e373e0ba75cc9f4316c997701c03e59e9f0c5bd77"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold2_seed0\\best.pt",
+      "sha256": "2bdc57a4cbfa87aa9c3d37369c472505e6febaa2fbc14456620d329db71ca0b2"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold2_seed0\\best.pt",
+      "sha256": "746663c631915d06a4d8a9aae9fe22305cabd8640978908752f5691e9992f730"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold2_seed0\\best.pt",
+      "sha256": "1ec602ed0e3ff3492849a504219ede0949aa8d8f3dad5a92d5bf0b3aaa0d90ba"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold2_seed1\\best.pt",
+      "sha256": "7e07c5871f6fc811dd3f71565c6d95cf796791d33849704708cd12fc5fda42d9"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold2_seed1\\best.pt",
+      "sha256": "014665e5dd0c6087a9dddeea7fb69938890828802f15d7750ff589ac70165028"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold2_seed1\\best.pt",
+      "sha256": "60c4eed28fc79e2cd2a9eee201de3ef3d0b94ebca9f67a7bd0400b19816a6cf5"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold2_seed2\\best.pt",
+      "sha256": "c3368efac9606a0b7f5421f5c81c8c45f3c39cbb1ecf03bee979d2f88389dd04"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold2_seed2\\best.pt",
+      "sha256": "4307fb882b514fab13ed8a5af30974d9afbe604f4cd29a43f9c54b9f6e345020"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold2_seed2\\best.pt",
+      "sha256": "c6c202fb59f06cfde1521f0fa33c488474a7df9ca987097dba5fa52e17760deb"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold3_seed0\\best.pt",
+      "sha256": "1fb83a957d6b054f049703d8fc51d70b538beb219ec02cd199913bf80d352461"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold3_seed0\\best.pt",
+      "sha256": "6b60bbaf68a0406805602b18ed462b40da36b89e27adfc378f55796789d9da3f"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold3_seed0\\best.pt",
+      "sha256": "1ce2a68e680b5c9285e882e7c3e45829ab7058b7b4f5e935f38022ede866e2f6"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold3_seed1\\best.pt",
+      "sha256": "3c99d28124190ce72eef33fa1fb971bb7fdce909b52eb38b5f028365e1005f12"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold3_seed1\\best.pt",
+      "sha256": "2d8b1feb97586b167f02ce534c642cf55c9cf897ed99cdcf7812a194d904dd81"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold3_seed1\\best.pt",
+      "sha256": "179b698364a0cb1da126a99f16fbd393344ecd4274f72c50d0c6bf61ee0b428f"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold3_seed2\\best.pt",
+      "sha256": "b577e7767de7dc22a796accee7592733fe53972ab5a4eb6ae844aa1d1844a903"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold3_seed2\\best.pt",
+      "sha256": "66f843b55dbb8effbafb359823727bf5223dade9970462bc3db712536c445d47"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold3_seed2\\best.pt",
+      "sha256": "33782bbd122ae472d4d6d8153994bd5224cacc3201a77548790861bd9569c757"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold4_seed0\\best.pt",
+      "sha256": "f71beac34efb2ba2a0c2c3800e63cf60dd596f1480d3c24a234f68234b8fc4ac"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold4_seed0\\best.pt",
+      "sha256": "2a330e5ccb531a55be1492e49abcde4ddc14b00ef822299bfa4f0813795b1e7d"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold4_seed0\\best.pt",
+      "sha256": "95a9b5e97dc586599fe763216d8b56905fefaef5cad01474b4a2e761de1d574e"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold4_seed1\\best.pt",
+      "sha256": "4ff244e456f403d4ba0bb5fb71f7f5d847b43e58f9b8d3f8ca9ca5752301f116"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold4_seed1\\best.pt",
+      "sha256": "193566a6c4ab19bd9b62d577d6e3c069d332400aee94a96f95c6c194b071ae83"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold4_seed1\\best.pt",
+      "sha256": "e792124bbadd4192193516be05bf4cfb13a53804999c710561e65795197c7c61"
+    },
+    {
+      "condition": "history_k8",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\MLP_fold4_seed2\\best.pt",
+      "sha256": "4d357553835ac5f1e10c24fbf353a099080e245faae641a5400160939811d718"
+    },
+    {
+      "condition": "history_k8",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\LSTM_fold4_seed2\\best.pt",
+      "sha256": "2e18c48401a9c217b9b930c7da7b7279286e38376f336df5a6fff50ba23b8b3a"
+    },
+    {
+      "condition": "history_k8",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1983b089af02be87\\Transformer_fold4_seed2\\best.pt",
+      "sha256": "b94921d84bbff8a6515a3bd8a7ef12ef68069c5396db8d8c7d0d02cdd78181e2"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold0_seed0\\best.pt",
+      "sha256": "66db8b4bd1ee3f4deca3ae128d355a25fe231eef0b94609bab72d8a6116ce6ef"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold0_seed0\\best.pt",
+      "sha256": "bfbc646dc782cf50adf3f357f38d3955a107776de556ffb9c967ead48b746c75"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold0_seed0\\best.pt",
+      "sha256": "175bcce923f4982dde953539417154c0e97795522003d242d4620920ef7d389d"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold0_seed1\\best.pt",
+      "sha256": "4de11e877824c0d34e8b0b778ebb064d5551fc9de79165917f571e48858a7fd3"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold0_seed1\\best.pt",
+      "sha256": "f25518a9a7fb2add6e483dd4bde0d676a7f53eea0d371c30f066d0f69463ece5"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold0_seed1\\best.pt",
+      "sha256": "5543acad7f61c4dfb8b68645d0118cbcf2f927b8971dbfbdb7c8826fd4713581"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold0_seed2\\best.pt",
+      "sha256": "65f2ac9617d20d66036aab8a4da5a44941a3063958bf64fef0362d87089a5410"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold0_seed2\\best.pt",
+      "sha256": "287b11bb29ddb20c9cf5bd9e38fc84bd91004fe68b308371df9d6a8d3491d84b"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold0_seed2\\best.pt",
+      "sha256": "e5b56d506cd0b3a13add3d5c2ae3d75c5c06d15327f6a10a5b750ce2922a3757"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold1_seed0\\best.pt",
+      "sha256": "1c2830d4be09ba29e37527564279a96d43f57ed4b1195eda3105e7d9c08ee9cc"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold1_seed0\\best.pt",
+      "sha256": "ed5775695f307f02040633772f58f4ab0713eb4323584c0f66a7166ed044e0ea"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold1_seed0\\best.pt",
+      "sha256": "cede0a7094734419196a7d11eada8af6d83ef4d2b5c9f98e74558d332d5988f4"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold1_seed1\\best.pt",
+      "sha256": "96599d9fd2ffaa02dc818a0241d1430eeb228f6d62fa7d2ba9571ba5a2b49f17"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold1_seed1\\best.pt",
+      "sha256": "a250a03a439ae50ca6f6abd13bda258a9196f811e793a5bc2f397e3ee51db0ea"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold1_seed1\\best.pt",
+      "sha256": "665054ba8b73601ed007903ac2cc97195c2d42bff655e4c2d40c29a4791e9421"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold1_seed2\\best.pt",
+      "sha256": "8f7920e90e3850a15968f2bc39ff137c91fdb9162b02f048cd169c630211b66f"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold1_seed2\\best.pt",
+      "sha256": "ad632cb4b669b86ccb2eab2224d59bfe4c0994e95e08e894817a4d06be2d2e21"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold1_seed2\\best.pt",
+      "sha256": "2347660849b4443d4ebb51a3255f801e5bc64cd699e968c00f28e4bb755b0d77"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold2_seed0\\best.pt",
+      "sha256": "a727b09291caa927d6473cf69f2e71b3256217e4763f1012771d5f381326ca7b"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold2_seed0\\best.pt",
+      "sha256": "8097a833926c654f7f08623881b30cfdab0a96eb10a9e504c6efc9af55e63012"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold2_seed0\\best.pt",
+      "sha256": "f234bb304590a6f4ecbf65700ed371d588dec44e4ee4d433beb05f6bece151bd"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold2_seed1\\best.pt",
+      "sha256": "c6e590787a7c7776f5f21260b6a44c44ed7689553f61be6f8b4b2b4a81810fde"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold2_seed1\\best.pt",
+      "sha256": "1d1ae149888381b4ebaae6d042cc5603c1361c41112d778fa91c55ee1d63674f"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold2_seed1\\best.pt",
+      "sha256": "8f88adcbd3c29b3d99429e08a0529ea98030504d22dfc207a68f5553c884dc3d"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold2_seed2\\best.pt",
+      "sha256": "1dc647d95fad5e82e637956950d532d228864e7232cbad83f6a9a361b142a04f"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold2_seed2\\best.pt",
+      "sha256": "7c5e26ec4b66eea3a9adf83a98c9cb6d5e8741e7874b0d85039fad9d9f37f53e"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold2_seed2\\best.pt",
+      "sha256": "ce0d1bd7ca25207f11dc64dee809fc117e57967f5b5765024c47fe3352318bf9"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold3_seed0\\best.pt",
+      "sha256": "2cdc5d0b037feb80e9550467ecc9d62810a3fcaa0eb00611b8c464be9f9ffae3"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold3_seed0\\best.pt",
+      "sha256": "71a7c3e9ea0b21deac1fe33831f67150ca27df0d20b48d200d5e9876594cc8a5"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold3_seed0\\best.pt",
+      "sha256": "32fb6b5e829175a31633b443672e28f4070bec7f3c74ef78f147431499780a55"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold3_seed1\\best.pt",
+      "sha256": "4128816b23779a8369d28285a15e7b2ae1811cca67ea313704cb062886ce4de9"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold3_seed1\\best.pt",
+      "sha256": "4c2070c3cd0138bfa9916d3315ca0393e3b868a9072a6e60bfa5daffea5c838b"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold3_seed1\\best.pt",
+      "sha256": "5ace94319120acfeff90b8ef370188afe345a73221d50e86bda7741890031ef8"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold3_seed2\\best.pt",
+      "sha256": "49b09dc86baa23688318c3816bb7cc03d39bd2bd93f02eb93e74225bd0b951d4"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold3_seed2\\best.pt",
+      "sha256": "8a00d53622152c525317ebeadac3a8d7f8e20458d989b421053df1f29f90e163"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold3_seed2\\best.pt",
+      "sha256": "04b6a85a02e53dded97313edc74103c7b889ac41d4999cf121afd7a831a5424d"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold4_seed0\\best.pt",
+      "sha256": "d05048d0eccd1d3dbab3e9609e029df4595043d6b4b7ea2265adecccf7b5873b"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold4_seed0\\best.pt",
+      "sha256": "17a42de33863eea2696016d8fb8670cd50f2de5c63499742ede83cd061faaf34"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold4_seed0\\best.pt",
+      "sha256": "81dac8b5fa060a8cc8ea6cb7d3b3819f86faf9b271188e3396447a47b4f57c34"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold4_seed1\\best.pt",
+      "sha256": "4f06205e7645012bb290d35549dcff669366ac2ae6b3ff6af7388174fa775908"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold4_seed1\\best.pt",
+      "sha256": "cd19c66f39b55f3525ca0379ef0ff686404988b47e507983d9f4cc5263e80c41"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold4_seed1\\best.pt",
+      "sha256": "40e57996a601060c902348a903572588287aec394bef21333cb4d73198441085"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\MLP_fold4_seed2\\best.pt",
+      "sha256": "27e7d518d178a1ee58b81f89ba3a9d53569957df9a33cc924baa77504a8255ce"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\LSTM_fold4_seed2\\best.pt",
+      "sha256": "f5ede6a8ee43ed7a1513ded4ee6fd97df91ccfafed1a8425792ef0563eb5e603"
+    },
+    {
+      "condition": "horizon_H1",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\1de0e3fd19a7ae3c\\Transformer_fold4_seed2\\best.pt",
+      "sha256": "d428c5c7de44afc6d969574fe7e03dd17450d1246bb5a710f1197f7db8911008"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold0_seed0\\best.pt",
+      "sha256": "a90d2ed759477cd7d0e5519337996c4e611cdc3874c1cd2a8a9fc12438b382a2"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold0_seed0\\best.pt",
+      "sha256": "04bbe091be1b00869fbb622fc2a1f4b3e4aa41f2b936e527170f3886c8ad6f08"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold0_seed0\\best.pt",
+      "sha256": "19881a63dea9a3cebcfe7fde17e9c2f12736d3834f80413efb57cb82e2c5f7ea"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold0_seed1\\best.pt",
+      "sha256": "db71340cad240c467f839625fca5505d555d2a21ceac835ad2905d7230608f56"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold0_seed1\\best.pt",
+      "sha256": "609b2f5356f97cc22b4872466281a40374a58ac613776ea93577e8c736397ed7"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold0_seed1\\best.pt",
+      "sha256": "942c081e78fc454cf4275d0d117cf83149efbeefa2967d995b88918a87d5d052"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold0_seed2\\best.pt",
+      "sha256": "0ba433f956817ae771cca239a32fda63150415654f8f123dfa6125731100201a"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold0_seed2\\best.pt",
+      "sha256": "9fc10d82302b10ced7fc35fabb0eb429a9d0c15849439d7146a7ac1ce388abc5"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 0,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold0_seed2\\best.pt",
+      "sha256": "69e0b59d43139db90461e7fa4eb4c902c5fb7ee2d6ffda649a821dbb20631e66"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold1_seed0\\best.pt",
+      "sha256": "804de88c306bbef26dfc985f909b85a38d7a025f8da14a4f89e0376cb8f02025"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold1_seed0\\best.pt",
+      "sha256": "4221713198bdd0aad86418c89639b9cd4eb1d17583c708ca0135ed70c9eed77c"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold1_seed0\\best.pt",
+      "sha256": "5af2e3d51176cd719f498f4a061144913e68f65798b547c068838df84db49e8e"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold1_seed1\\best.pt",
+      "sha256": "8e2a8986c8453df0aae38bdf98a8f10c94972e9adb12ea60b7489e66caab7777"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold1_seed1\\best.pt",
+      "sha256": "193fb413bf0eb194c559634ebc1dfa22760b879f0f77328f6bc4f4c57512e3f9"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold1_seed1\\best.pt",
+      "sha256": "fb9d516fd45cfe441f1029a06f33242ead43503da0fc75b175c11b196c4b6ee9"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold1_seed2\\best.pt",
+      "sha256": "b781d0fd479161adc751742b51608ab940160cb8d035b11fe495f4c5aa83c4b5"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold1_seed2\\best.pt",
+      "sha256": "f94e00acd2cd368ed299410e6c034680d5c833aaed8ead9ce834bbb3c43d9a3e"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 1,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold1_seed2\\best.pt",
+      "sha256": "573a56d5d05fa433919132f16f625164d9b3b43448d9ef11051e35ea67fef02c"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold2_seed0\\best.pt",
+      "sha256": "d8b5e5a9e40b28ed5790629b505ff525e06d7bfc9471661b6b94fd590277b9c0"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold2_seed0\\best.pt",
+      "sha256": "715acb8ec442966684b97191d13ef142a4f56a8e73dbe034fba3bfd94d513603"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold2_seed0\\best.pt",
+      "sha256": "9b9bb9490570ba4744685f28eb3c48c169b06c3de5f425a3120b8fd05642a4e6"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold2_seed1\\best.pt",
+      "sha256": "25570449b82a904ef69cdb131dfc56f79207323149ef7ff38fb7781ae94c9c7e"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold2_seed1\\best.pt",
+      "sha256": "787768d87a5530f5e0765d45b9f92cb6d031ba4ed8b5cd821fffc474e6ecb866"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold2_seed1\\best.pt",
+      "sha256": "302c778bc031f823037ef39bd3704194439b7141070988d57f2b8f99909ea402"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold2_seed2\\best.pt",
+      "sha256": "573b46ef665403e1a7cfa0a88f8ec0f7f53d89c659f95b3a3a9c6a952ded807d"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold2_seed2\\best.pt",
+      "sha256": "2b89e2b79c61c7aa033713aac82f0bc56fc14724cf58f9a2298d8369df66ee39"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 2,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold2_seed2\\best.pt",
+      "sha256": "97afa4e7ecb110da77c157801fac949256583be312ed6277aa408a973a9a7fa2"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold3_seed0\\best.pt",
+      "sha256": "cb64ff1a30c5be3871f4f45273405e809ffa8f01029a9103a5ffd2b81132a878"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold3_seed0\\best.pt",
+      "sha256": "6ab0157c2547e93eb37d96ed45f002cf7231c35271046800287bd80b2a4eecc3"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold3_seed0\\best.pt",
+      "sha256": "4f0d78fcbd9bb31bd3488c24dbdf813da4cdb6f223e447b0d63581f1db614ae5"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold3_seed1\\best.pt",
+      "sha256": "553ab999525b39c2085739ad919d492783e7e8ada807df82414bf40be24d3278"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold3_seed1\\best.pt",
+      "sha256": "4faf41d6f8946d4f7ab0f095aeba11af00434240b3b8b79dbcd027bc00c1080c"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold3_seed1\\best.pt",
+      "sha256": "28d60ce19f6cf02d4e2e47b3e87152523f41a209bf016bb46cab7d3d76427261"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold3_seed2\\best.pt",
+      "sha256": "dc6c1b90c24c7e590705a734ed65941eeeb0abd2ad4da847a37e4da70c994053"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold3_seed2\\best.pt",
+      "sha256": "85a940eef8734ab65f562e3c1348c16b575ff1b45d64cf727529f86e598a3dbc"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 3,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold3_seed2\\best.pt",
+      "sha256": "29edff8850cf9862adbc02aa608561bb3ee9b85f831e23e4e6932b0a5bc07c2b"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold4_seed0\\best.pt",
+      "sha256": "42dcc4a79f9a95d6a7faf161b08d18bb49a30677fef47e38d380cec93f7df253"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold4_seed0\\best.pt",
+      "sha256": "43eac9f71f1b57efca5a0d2f046ae64440f5044bf87711b76361f4271152aced"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 0,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold4_seed0\\best.pt",
+      "sha256": "ebc967cfd135e30ac19facb31414b5ac77b7f216cb844157662d2efc992a3344"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold4_seed1\\best.pt",
+      "sha256": "ed6b8826d0800a6b59a844b86c0c2edbcb5896a0f314bb754483efb0f65afcd8"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold4_seed1\\best.pt",
+      "sha256": "65224df70326cbde7f831d3804ed31c43b83adeeb2a4cc809e2e435db0d4f02f"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 1,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold4_seed1\\best.pt",
+      "sha256": "4362e243358093ec163dece00d6a622e7c61af0c13cfa28e4e5dfbb7e090ae07"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "MLP",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\MLP_fold4_seed2\\best.pt",
+      "sha256": "1aa7f4fb33d61e2beab1a5079de62d55e5456371c7454fdebfae1e4e2d72eebd"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "LSTM",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\LSTM_fold4_seed2\\best.pt",
+      "sha256": "5302cd1df96154d6402f645622588335402b7453574b430d367f4c325d4d2f0f"
+    },
+    {
+      "condition": "dropout_off",
+      "model": "Transformer",
+      "fold": 4,
+      "seed": 2,
+      "path": "C:\\Users\\nkambo\\Documents\\Github\\EECE568_26-27\\MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT\\src\\pusht_keypoints_run\\repaired_policies\\cross_validation\\7a1fd290c911c11a\\Transformer_fold4_seed2\\best.pt",
+      "sha256": "27a6d668597012bed71187d23a93d6c6a0655241c4c9dc5adb765e50e8961c0d"
+    }
+  ]
+}

@@ -1,0 +1,1010 @@
+{
+  "protocol_id": "d7a2e56033a36b0f",
+  "condition": "history_k4",
+  "model": "LSTM",
+  "fold": 1,
+  "training_seed": 0,
+  "episode_index": 123,
+  "trace": [
+    {
+      "step": 1,
+      "seconds": 0.1,
+      "teacher_forced_action_mse": 839.4775390625,
+      "autonomous_action_mse": 839.4775390625,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 8.566712379455566,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 2,
+      "seconds": 0.2,
+      "teacher_forced_action_mse": 139.7781219482422,
+      "autonomous_action_mse": 475.513916015625,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 15.717476844787598,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 3,
+      "seconds": 0.3,
+      "teacher_forced_action_mse": 2.730135202407837,
+      "autonomous_action_mse": 336.58056640625,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 17.95516586303711,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 4,
+      "seconds": 0.4,
+      "teacher_forced_action_mse": 32.66923522949219,
+      "autonomous_action_mse": 936.768310546875,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 21.979875564575195,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 5,
+      "seconds": 0.5,
+      "teacher_forced_action_mse": 99.38762664794922,
+      "autonomous_action_mse": 892.7120971679688,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 25.72922134399414,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 6,
+      "seconds": 0.6,
+      "teacher_forced_action_mse": 227.03260803222656,
+      "autonomous_action_mse": 845.5411987304688,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 27.517179489135742,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 7,
+      "seconds": 0.7,
+      "teacher_forced_action_mse": 62.479087829589844,
+      "autonomous_action_mse": 818.5222778320312,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 27.917247772216797,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 8,
+      "seconds": 0.8,
+      "teacher_forced_action_mse": 133.99688720703125,
+      "autonomous_action_mse": 928.9114990234375,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 28.24309539794922,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 9,
+      "seconds": 0.9,
+      "teacher_forced_action_mse": 140.4379119873047,
+      "autonomous_action_mse": 1185.569580078125,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 29.928136825561523,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 10,
+      "seconds": 1.0,
+      "teacher_forced_action_mse": 196.2410888671875,
+      "autonomous_action_mse": 1330.623046875,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 31.99913215637207,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 11,
+      "seconds": 1.1,
+      "teacher_forced_action_mse": 82.2216796875,
+      "autonomous_action_mse": 1601.181396484375,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 34.9747314453125,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 12,
+      "seconds": 1.2,
+      "teacher_forced_action_mse": 52.62586212158203,
+      "autonomous_action_mse": 1797.6258544921875,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 38.023841857910156,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 13,
+      "seconds": 1.3,
+      "teacher_forced_action_mse": 11.29586410522461,
+      "autonomous_action_mse": 1876.0648193359375,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 40.417335510253906,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 14,
+      "seconds": 1.4,
+      "teacher_forced_action_mse": 119.58331298828125,
+      "autonomous_action_mse": 1785.219482421875,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 41.54420471191406,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 15,
+      "seconds": 1.5,
+      "teacher_forced_action_mse": 147.82781982421875,
+      "autonomous_action_mse": 1809.5126953125,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 42.03831481933594,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 16,
+      "seconds": 1.6,
+      "teacher_forced_action_mse": 140.02528381347656,
+      "autonomous_action_mse": 1728.3114013671875,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 42.00151443481445,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 17,
+      "seconds": 1.7,
+      "teacher_forced_action_mse": 95.71340942382812,
+      "autonomous_action_mse": 1475.76611328125,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 40.8847541809082,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 18,
+      "seconds": 1.8,
+      "teacher_forced_action_mse": 87.73097229003906,
+      "autonomous_action_mse": 1033.6097412109375,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 37.66808319091797,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 19,
+      "seconds": 1.9,
+      "teacher_forced_action_mse": 177.32574462890625,
+      "autonomous_action_mse": 787.3663940429688,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 33.34953689575195,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 20,
+      "seconds": 2.0,
+      "teacher_forced_action_mse": 424.8665771484375,
+      "autonomous_action_mse": 795.6262817382812,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 29.26762580871582,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 21,
+      "seconds": 2.1,
+      "teacher_forced_action_mse": 535.468994140625,
+      "autonomous_action_mse": 1055.689697265625,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 27.890911102294922,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 22,
+      "seconds": 2.2,
+      "teacher_forced_action_mse": 418.8321533203125,
+      "autonomous_action_mse": 1206.7833251953125,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 29.238208770751953,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 23,
+      "seconds": 2.3,
+      "teacher_forced_action_mse": 324.4311218261719,
+      "autonomous_action_mse": 1438.79833984375,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 31.981416702270508,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 24,
+      "seconds": 2.4,
+      "teacher_forced_action_mse": 362.20391845703125,
+      "autonomous_action_mse": 1912.53662109375,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 35.96360778808594,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 25,
+      "seconds": 2.5,
+      "teacher_forced_action_mse": 479.595458984375,
+      "autonomous_action_mse": 2694.2978515625,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 41.68543243408203,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 26,
+      "seconds": 2.6,
+      "teacher_forced_action_mse": 414.2572326660156,
+      "autonomous_action_mse": 3198.01123046875,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 47.66797637939453,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 27,
+      "seconds": 2.7,
+      "teacher_forced_action_mse": 367.0487365722656,
+      "autonomous_action_mse": 3782.668701171875,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 53.23640441894531,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 28,
+      "seconds": 2.8,
+      "teacher_forced_action_mse": 461.7252502441406,
+      "autonomous_action_mse": 4840.640625,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 59.44904327392578,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 29,
+      "seconds": 2.9,
+      "teacher_forced_action_mse": 390.7155456542969,
+      "autonomous_action_mse": 5541.87646484375,
+      "block_keypoint_rmse": 0.0,
+      "pusher_rmse": 65.54975891113281,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.11963977369394496
+    },
+    {
+      "step": 30,
+      "seconds": 3.0,
+      "teacher_forced_action_mse": 414.9309387207031,
+      "autonomous_action_mse": 7300.84033203125,
+      "block_keypoint_rmse": 3.4219934940338135,
+      "pusher_rmse": 72.90723419189453,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.1118357414635855
+    },
+    {
+      "step": 31,
+      "seconds": 3.1,
+      "teacher_forced_action_mse": 332.1761169433594,
+      "autonomous_action_mse": 8392.080078125,
+      "block_keypoint_rmse": 10.165597915649414,
+      "pusher_rmse": 80.48048400878906,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.098267262956658
+    },
+    {
+      "step": 32,
+      "seconds": 3.2,
+      "teacher_forced_action_mse": 220.83155822753906,
+      "autonomous_action_mse": 9163.541015625,
+      "block_keypoint_rmse": 16.457639694213867,
+      "pusher_rmse": 86.93742370605469,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.08793590810615433
+    },
+    {
+      "step": 33,
+      "seconds": 3.3,
+      "teacher_forced_action_mse": 105.58287048339844,
+      "autonomous_action_mse": 9117.2607421875,
+      "block_keypoint_rmse": 22.317686080932617,
+      "pusher_rmse": 91.0501480102539,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.0805690707147746
+    },
+    {
+      "step": 34,
+      "seconds": 3.4,
+      "teacher_forced_action_mse": 40.39822006225586,
+      "autonomous_action_mse": 9113.361328125,
+      "block_keypoint_rmse": 27.927749633789062,
+      "pusher_rmse": 93.11873626708984,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.0758439455837383
+    },
+    {
+      "step": 35,
+      "seconds": 3.5,
+      "teacher_forced_action_mse": 15.52715015411377,
+      "autonomous_action_mse": 8721.716796875,
+      "block_keypoint_rmse": 33.015899658203125,
+      "pusher_rmse": 93.40990447998047,
+      "expert_replay_recorded_rmse": 2.412626417935826e-05,
+      "policy_coverage": 0.07511546827349719
+    },
+    {
+      "step": 36,
+      "seconds": 3.6,
+      "teacher_forced_action_mse": 29.730457305908203,
+      "autonomous_action_mse": 8335.021484375,
+      "block_keypoint_rmse": 37.520816802978516,
+      "pusher_rmse": 92.41282653808594,
+      "expert_replay_recorded_rmse": 1.9031052943319082e-05,
+      "policy_coverage": 0.13431615642522324
+    },
+    {
+      "step": 37,
+      "seconds": 3.7,
+      "teacher_forced_action_mse": 12.559539794921875,
+      "autonomous_action_mse": 7760.8642578125,
+      "block_keypoint_rmse": 41.64457321166992,
+      "pusher_rmse": 90.49089050292969,
+      "expert_replay_recorded_rmse": 1.83387819561176e-05,
+      "policy_coverage": 0.19036519826004067
+    },
+    {
+      "step": 38,
+      "seconds": 3.8,
+      "teacher_forced_action_mse": 12.171684265136719,
+      "autonomous_action_mse": 7693.32421875,
+      "block_keypoint_rmse": 46.2108039855957,
+      "pusher_rmse": 88.7518081665039,
+      "expert_replay_recorded_rmse": 2.412626417935826e-05,
+      "policy_coverage": 0.2503970753908194
+    },
+    {
+      "step": 39,
+      "seconds": 3.9,
+      "teacher_forced_action_mse": 5.311896324157715,
+      "autonomous_action_mse": 7709.2373046875,
+      "block_keypoint_rmse": 50.169029235839844,
+      "pusher_rmse": 87.79208374023438,
+      "expert_replay_recorded_rmse": 1.8688124328036793e-05,
+      "policy_coverage": 0.27818719906082423
+    },
+    {
+      "step": 40,
+      "seconds": 4.0,
+      "teacher_forced_action_mse": 3.137678384780884,
+      "autonomous_action_mse": 7722.16943359375,
+      "block_keypoint_rmse": 53.57518005371094,
+      "pusher_rmse": 87.40571594238281,
+      "expert_replay_recorded_rmse": 2.302903521922417e-05,
+      "policy_coverage": 0.27317624957178716
+    },
+    {
+      "step": 41,
+      "seconds": 4.1,
+      "teacher_forced_action_mse": 3.750656843185425,
+      "autonomous_action_mse": 7811.04052734375,
+      "block_keypoint_rmse": 56.237998962402344,
+      "pusher_rmse": 87.48198699951172,
+      "expert_replay_recorded_rmse": 1.9031052943319082e-05,
+      "policy_coverage": 0.25794776450450224
+    },
+    {
+      "step": 42,
+      "seconds": 4.2,
+      "teacher_forced_action_mse": 6.8937602043151855,
+      "autonomous_action_mse": 7909.896484375,
+      "block_keypoint_rmse": 58.777217864990234,
+      "pusher_rmse": 87.80352783203125,
+      "expert_replay_recorded_rmse": 1.3456987289828248e-05,
+      "policy_coverage": 0.23571426716592103
+    },
+    {
+      "step": 43,
+      "seconds": 4.3,
+      "teacher_forced_action_mse": 11.559222221374512,
+      "autonomous_action_mse": 8057.650390625,
+      "block_keypoint_rmse": 61.02436828613281,
+      "pusher_rmse": 88.34722900390625,
+      "expert_replay_recorded_rmse": 2.1876845494261943e-05,
+      "policy_coverage": 0.2120758691387792
+    },
+    {
+      "step": 44,
+      "seconds": 4.4,
+      "teacher_forced_action_mse": 23.470674514770508,
+      "autonomous_action_mse": 5765.55224609375,
+      "block_keypoint_rmse": 61.73836135864258,
+      "pusher_rmse": 84.88761138916016,
+      "expert_replay_recorded_rmse": 2.302903521922417e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 45,
+      "seconds": 4.5,
+      "teacher_forced_action_mse": 36.63816452026367,
+      "autonomous_action_mse": 4896.6162109375,
+      "block_keypoint_rmse": 62.346763610839844,
+      "pusher_rmse": 79.08467102050781,
+      "expert_replay_recorded_rmse": 2.0024637706228532e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 46,
+      "seconds": 4.6,
+      "teacher_forced_action_mse": 44.35835266113281,
+      "autonomous_action_mse": 3792.5341796875,
+      "block_keypoint_rmse": 62.78020477294922,
+      "pusher_rmse": 72.20489501953125,
+      "expert_replay_recorded_rmse": 1.8688124328036793e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 47,
+      "seconds": 4.7,
+      "teacher_forced_action_mse": 32.478172302246094,
+      "autonomous_action_mse": 2419.510498046875,
+      "block_keypoint_rmse": 63.231483459472656,
+      "pusher_rmse": 63.3156852722168,
+      "expert_replay_recorded_rmse": 2.0024637706228532e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 48,
+      "seconds": 4.8,
+      "teacher_forced_action_mse": 5.141332149505615,
+      "autonomous_action_mse": 1254.6361083984375,
+      "block_keypoint_rmse": 63.925010681152344,
+      "pusher_rmse": 52.435733795166016,
+      "expert_replay_recorded_rmse": 2.6913974579656497e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 49,
+      "seconds": 4.9,
+      "teacher_forced_action_mse": 16.623268127441406,
+      "autonomous_action_mse": 1200.5372314453125,
+      "block_keypoint_rmse": 64.882080078125,
+      "pusher_rmse": 43.48664855957031,
+      "expert_replay_recorded_rmse": 2.439286072331015e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 50,
+      "seconds": 5.0,
+      "teacher_forced_action_mse": 13.84701156616211,
+      "autonomous_action_mse": 668.798095703125,
+      "block_keypoint_rmse": 65.92852783203125,
+      "pusher_rmse": 35.26062774658203,
+      "expert_replay_recorded_rmse": 2.6183141017099842e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 51,
+      "seconds": 5.1,
+      "teacher_forced_action_mse": 7.786978244781494,
+      "autonomous_action_mse": 580.7376098632812,
+      "block_keypoint_rmse": 67.08182525634766,
+      "pusher_rmse": 27.941787719726562,
+      "expert_replay_recorded_rmse": 3.176370228175074e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 52,
+      "seconds": 5.2,
+      "teacher_forced_action_mse": 31.839557647705078,
+      "autonomous_action_mse": 908.6029663085938,
+      "block_keypoint_rmse": 68.5134048461914,
+      "pusher_rmse": 24.080657958984375,
+      "expert_replay_recorded_rmse": 2.302903521922417e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 53,
+      "seconds": 5.3,
+      "teacher_forced_action_mse": 62.89207458496094,
+      "autonomous_action_mse": 1681.9244384765625,
+      "block_keypoint_rmse": 70.10232543945312,
+      "pusher_rmse": 27.074254989624023,
+      "expert_replay_recorded_rmse": 1.83387819561176e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 54,
+      "seconds": 5.4,
+      "teacher_forced_action_mse": 58.225830078125,
+      "autonomous_action_mse": 2801.127197265625,
+      "block_keypoint_rmse": 71.70274353027344,
+      "pusher_rmse": 35.636383056640625,
+      "expert_replay_recorded_rmse": 3.0090737709542736e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 55,
+      "seconds": 5.5,
+      "teacher_forced_action_mse": 44.29029083251953,
+      "autonomous_action_mse": 4445.70361328125,
+      "block_keypoint_rmse": 73.41124725341797,
+      "pusher_rmse": 47.1142692565918,
+      "expert_replay_recorded_rmse": 1.9367913409951143e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 56,
+      "seconds": 5.6,
+      "teacher_forced_action_mse": 28.931476593017578,
+      "autonomous_action_mse": 6652.6640625,
+      "block_keypoint_rmse": 75.15556335449219,
+      "pusher_rmse": 60.47000503540039,
+      "expert_replay_recorded_rmse": 2.1277364794514142e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 57,
+      "seconds": 5.7,
+      "teacher_forced_action_mse": 33.12431335449219,
+      "autonomous_action_mse": 9784.716796875,
+      "block_keypoint_rmse": 76.88983917236328,
+      "pusher_rmse": 75.558837890625,
+      "expert_replay_recorded_rmse": 3.560384357115254e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 58,
+      "seconds": 5.8,
+      "teacher_forced_action_mse": 18.797487258911133,
+      "autonomous_action_mse": 13249.009765625,
+      "block_keypoint_rmse": 78.2686767578125,
+      "pusher_rmse": 91.52296447753906,
+      "expert_replay_recorded_rmse": 2.593495446490124e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 59,
+      "seconds": 5.9,
+      "teacher_forced_action_mse": 9.046658515930176,
+      "autonomous_action_mse": 17613.87109375,
+      "block_keypoint_rmse": 79.71761322021484,
+      "pusher_rmse": 108.10708618164062,
+      "expert_replay_recorded_rmse": 2.6183141017099842e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 60,
+      "seconds": 6.0,
+      "teacher_forced_action_mse": 3.6667795181274414,
+      "autonomous_action_mse": 22471.0078125,
+      "block_keypoint_rmse": 81.15421295166016,
+      "pusher_rmse": 125.04751586914062,
+      "expert_replay_recorded_rmse": 4.4631775381276384e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 61,
+      "seconds": 6.1,
+      "teacher_forced_action_mse": 4.832754611968994,
+      "autonomous_action_mse": 27404.865234375,
+      "block_keypoint_rmse": 82.58788299560547,
+      "pusher_rmse": 141.65594482421875,
+      "expert_replay_recorded_rmse": 3.430871947784908e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 62,
+      "seconds": 6.2,
+      "teacher_forced_action_mse": 1.606043815612793,
+      "autonomous_action_mse": 30925.958984375,
+      "block_keypoint_rmse": 83.81214904785156,
+      "pusher_rmse": 156.21437072753906,
+      "expert_replay_recorded_rmse": 3.1559433409711346e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 63,
+      "seconds": 6.3,
+      "teacher_forced_action_mse": 10.480252265930176,
+      "autonomous_action_mse": 28452.7109375,
+      "block_keypoint_rmse": 84.53009033203125,
+      "pusher_rmse": 163.37489318847656,
+      "expert_replay_recorded_rmse": 3.216835102648474e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 64,
+      "seconds": 6.4,
+      "teacher_forced_action_mse": 82.97972106933594,
+      "autonomous_action_mse": 26790.302734375,
+      "block_keypoint_rmse": 84.9526138305664,
+      "pusher_rmse": 164.50274658203125,
+      "expert_replay_recorded_rmse": 2.8996160835959017e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 65,
+      "seconds": 6.5,
+      "teacher_forced_action_mse": 57.84553527832031,
+      "autonomous_action_mse": 24967.109375,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 162.1348114013672,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 66,
+      "seconds": 6.6,
+      "teacher_forced_action_mse": 131.60682678222656,
+      "autonomous_action_mse": 23065.2265625,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 157.51788330078125,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 67,
+      "seconds": 6.7,
+      "teacher_forced_action_mse": 184.34707641601562,
+      "autonomous_action_mse": 18720.6015625,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 149.62457275390625,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 68,
+      "seconds": 6.8,
+      "teacher_forced_action_mse": 123.06290435791016,
+      "autonomous_action_mse": 15122.796875,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 138.76358032226562,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 69,
+      "seconds": 6.9,
+      "teacher_forced_action_mse": 70.24349975585938,
+      "autonomous_action_mse": 11904.8408203125,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 126.46826171875,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 70,
+      "seconds": 7.0,
+      "teacher_forced_action_mse": 42.617210388183594,
+      "autonomous_action_mse": 8037.8046875,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 111.7392349243164,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 71,
+      "seconds": 7.1,
+      "teacher_forced_action_mse": 115.01860809326172,
+      "autonomous_action_mse": 5837.802734375,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 96.68822479248047,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 72,
+      "seconds": 7.2,
+      "teacher_forced_action_mse": 139.4797821044922,
+      "autonomous_action_mse": 3834.184814453125,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 81.9135971069336,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 73,
+      "seconds": 7.3,
+      "teacher_forced_action_mse": 353.20654296875,
+      "autonomous_action_mse": 1638.749755859375,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 64.72864532470703,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 74,
+      "seconds": 7.4,
+      "teacher_forced_action_mse": 470.0313720703125,
+      "autonomous_action_mse": 947.1854248046875,
+      "block_keypoint_rmse": 84.98078918457031,
+      "pusher_rmse": 48.68263244628906,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.20991319581948173
+    },
+    {
+      "step": 75,
+      "seconds": 7.5,
+      "teacher_forced_action_mse": 483.2538757324219,
+      "autonomous_action_mse": 518.084228515625,
+      "block_keypoint_rmse": 83.65201568603516,
+      "pusher_rmse": 35.17885971069336,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.21968009967443888
+    },
+    {
+      "step": 76,
+      "seconds": 7.6,
+      "teacher_forced_action_mse": 441.7301025390625,
+      "autonomous_action_mse": 437.2389831542969,
+      "block_keypoint_rmse": 81.93340301513672,
+      "pusher_rmse": 24.500577926635742,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.23234746939205278
+    },
+    {
+      "step": 77,
+      "seconds": 7.7,
+      "teacher_forced_action_mse": 418.1805419921875,
+      "autonomous_action_mse": 641.2775268554688,
+      "block_keypoint_rmse": 80.17870330810547,
+      "pusher_rmse": 19.166648864746094,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.24483354739383054
+    },
+    {
+      "step": 78,
+      "seconds": 7.8,
+      "teacher_forced_action_mse": 196.16885375976562,
+      "autonomous_action_mse": 1104.0172119140625,
+      "block_keypoint_rmse": 78.42561340332031,
+      "pusher_rmse": 20.415571212768555,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.2566661107477676
+    },
+    {
+      "step": 79,
+      "seconds": 7.9,
+      "teacher_forced_action_mse": 84.1097412109375,
+      "autonomous_action_mse": 1608.0657958984375,
+      "block_keypoint_rmse": 76.68268585205078,
+      "pusher_rmse": 26.61211585998535,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.2678489922481368
+    },
+    {
+      "step": 80,
+      "seconds": 8.0,
+      "teacher_forced_action_mse": 51.97704315185547,
+      "autonomous_action_mse": 2019.8076171875,
+      "block_keypoint_rmse": 74.82457733154297,
+      "pusher_rmse": 33.636260986328125,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.27863067534652897
+    },
+    {
+      "step": 81,
+      "seconds": 8.1,
+      "teacher_forced_action_mse": 37.603336334228516,
+      "autonomous_action_mse": 2578.7392578125,
+      "block_keypoint_rmse": 71.82256317138672,
+      "pusher_rmse": 40.311973571777344,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.2880488338625208
+    },
+    {
+      "step": 82,
+      "seconds": 8.2,
+      "teacher_forced_action_mse": 32.32651901245117,
+      "autonomous_action_mse": 3095.264892578125,
+      "block_keypoint_rmse": 69.17928314208984,
+      "pusher_rmse": 46.44296646118164,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.293462117769948
+    },
+    {
+      "step": 83,
+      "seconds": 8.3,
+      "teacher_forced_action_mse": 58.1763916015625,
+      "autonomous_action_mse": 3600.00537109375,
+      "block_keypoint_rmse": 66.53611755371094,
+      "pusher_rmse": 51.98222732543945,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.29867642915855674
+    },
+    {
+      "step": 84,
+      "seconds": 8.4,
+      "teacher_forced_action_mse": 45.75072479248047,
+      "autonomous_action_mse": 4464.08837890625,
+      "block_keypoint_rmse": 64.08110046386719,
+      "pusher_rmse": 57.707366943359375,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.3036626402118228
+    },
+    {
+      "step": 85,
+      "seconds": 8.5,
+      "teacher_forced_action_mse": 16.122127532958984,
+      "autonomous_action_mse": 5364.8203125,
+      "block_keypoint_rmse": 61.735755920410156,
+      "pusher_rmse": 63.728981018066406,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.30981180394059693
+    },
+    {
+      "step": 86,
+      "seconds": 8.6,
+      "teacher_forced_action_mse": 90.92269897460938,
+      "autonomous_action_mse": 6056.8193359375,
+      "block_keypoint_rmse": 59.47805404663086,
+      "pusher_rmse": 69.37962341308594,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.3178704328112871
+    },
+    {
+      "step": 87,
+      "seconds": 8.7,
+      "teacher_forced_action_mse": 45.322059631347656,
+      "autonomous_action_mse": 6444.7421875,
+      "block_keypoint_rmse": 57.30852508544922,
+      "pusher_rmse": 73.97097778320312,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.32765906875046613
+    },
+    {
+      "step": 88,
+      "seconds": 8.8,
+      "teacher_forced_action_mse": 43.379493713378906,
+      "autonomous_action_mse": 6614.4931640625,
+      "block_keypoint_rmse": 55.229312896728516,
+      "pusher_rmse": 77.1456298828125,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.33862127289023985
+    },
+    {
+      "step": 89,
+      "seconds": 8.9,
+      "teacher_forced_action_mse": 74.33172607421875,
+      "autonomous_action_mse": 6461.4775390625,
+      "block_keypoint_rmse": 53.24257278442383,
+      "pusher_rmse": 78.68570709228516,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.3502953221266759
+    },
+    {
+      "step": 90,
+      "seconds": 9.0,
+      "teacher_forced_action_mse": 69.11557006835938,
+      "autonomous_action_mse": 6080.09716796875,
+      "block_keypoint_rmse": 51.349178314208984,
+      "pusher_rmse": 78.65911865234375,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.36253367565989114
+    },
+    {
+      "step": 91,
+      "seconds": 9.1,
+      "teacher_forced_action_mse": 57.24150848388672,
+      "autonomous_action_mse": 5689.1435546875,
+      "block_keypoint_rmse": 49.545814514160156,
+      "pusher_rmse": 77.49742889404297,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.37522621778883036
+    },
+    {
+      "step": 92,
+      "seconds": 9.2,
+      "teacher_forced_action_mse": 39.45174789428711,
+      "autonomous_action_mse": 5115.6103515625,
+      "block_keypoint_rmse": 47.85380935668945,
+      "pusher_rmse": 75.30517578125,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.38838184453041125
+    },
+    {
+      "step": 93,
+      "seconds": 9.3,
+      "teacher_forced_action_mse": 18.756492614746094,
+      "autonomous_action_mse": 4670.03076171875,
+      "block_keypoint_rmse": 46.210205078125,
+      "pusher_rmse": 72.56255340576172,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.4017759764088123
+    },
+    {
+      "step": 94,
+      "seconds": 9.4,
+      "teacher_forced_action_mse": 0.832506537437439,
+      "autonomous_action_mse": 4517.05224609375,
+      "block_keypoint_rmse": 44.72444152832031,
+      "pusher_rmse": 70.20576477050781,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.4145219115708945
+    },
+    {
+      "step": 95,
+      "seconds": 9.5,
+      "teacher_forced_action_mse": 1.1387948989868164,
+      "autonomous_action_mse": 4199.71337890625,
+      "block_keypoint_rmse": 43.19086837768555,
+      "pusher_rmse": 68.0094223022461,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.42872733066245555
+    },
+    {
+      "step": 96,
+      "seconds": 9.6,
+      "teacher_forced_action_mse": 4.275454044342041,
+      "autonomous_action_mse": 3938.093994140625,
+      "block_keypoint_rmse": 41.724788665771484,
+      "pusher_rmse": 65.83145141601562,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.4431373502918263
+    },
+    {
+      "step": 97,
+      "seconds": 9.7,
+      "teacher_forced_action_mse": 5.14385986328125,
+      "autonomous_action_mse": 3699.70751953125,
+      "block_keypoint_rmse": 40.319271087646484,
+      "pusher_rmse": 63.72802734375,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.45777221975250665
+    },
+    {
+      "step": 98,
+      "seconds": 9.8,
+      "teacher_forced_action_mse": 3.5408241748809814,
+      "autonomous_action_mse": 3557.074462890625,
+      "block_keypoint_rmse": 38.9705810546875,
+      "pusher_rmse": 61.919769287109375,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.47335896805380656
+    },
+    {
+      "step": 99,
+      "seconds": 9.9,
+      "teacher_forced_action_mse": 4.662217140197754,
+      "autonomous_action_mse": 3500.18359375,
+      "block_keypoint_rmse": 37.67377853393555,
+      "pusher_rmse": 60.61150360107422,
+      "expert_replay_recorded_rmse": 3.449671567068435e-05,
+      "policy_coverage": 0.49061853474402645
+    },
+    {
+      "step": 100,
+      "seconds": 10.0,
+      "teacher_forced_action_mse": 2.5368034839630127,
+      "autonomous_action_mse": 3315.636962890625,
+      "block_keypoint_rmse": 36.255619049072266,
+      "pusher_rmse": 59.361106872558594,
+      "expert_replay_recorded_rmse": 2.7153215341968462e-05,
+      "policy_coverage": 0.509665126451907
+    }
+  ]
+}
