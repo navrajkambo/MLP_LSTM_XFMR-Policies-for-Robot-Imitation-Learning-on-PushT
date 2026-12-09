@@ -1,8 +1,8 @@
 # Project progress against the proposal
 
-Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposal.pdf), current notebook, completed history-study records, and the supplied **Rubric for Project - 2026**. The main research question has been evaluated. The planned controlled ablation evaluations are complete; videos are omitted by scope choice. The study is not the full factorial of every factor combination. A single percentage would obscure that distinction.
+Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposal.pdf), current notebook, completed history-study records, and the supplied **Rubric for Project - 2026**. The main research question has been evaluated. The planned controlled ablation evaluations are complete; simulation videos were added on 9 December 2026. The study is not the full factorial of every factor combination. A single percentage would obscure that distinction.
 
-**Latest status (8 December 2026):** the controlled proposal study is complete: **270 trained checkpoints and 13,500 matched simulator evaluations**, plus the completed **270-case / 27,000-step** compounding-error diagnostic. All results are incorporated into the editable report. Videos are omitted by your decision. See [the final findings](PushT_Final_Evaluation_Findings.md).
+**Latest status (8 December 2026):** the controlled proposal study is complete: **270 trained checkpoints and 13,500 matched simulator evaluations**, plus the completed **270-case / 27,000-step** compounding-error diagnostic. All results are incorporated into the editable report. Simulation videos are in [doc/videos](videos), rendered from saved trajectories. See [the final findings](PushT_Final_Evaluation_Findings.md).
 
 ## Proposal commitments
 
@@ -21,7 +21,7 @@ Assessment: 7 December 2026. Sources are the original [proposal](EECE568_Proposa
 | Prediction-horizon ablation H=1 versus H=8 | Complete at k=4/dropout=0.1 | Matched H=1 control and H=8 reference evaluated with one action executed per replan. |
 | Dropout on versus off | Complete at k=4/H=8 | Dropout=0 and dropout=0.1 evaluated; effects differ by architecture. |
 | Compounding error against rollout horizon | Complete | 270 held-out diagnostic cases and 27,000 steps. TF/free command errors, keypoint path drift and replay calibration are incorporated into the report. Does not establish a quadratic law. |
-| Simulation videos | Omitted by scope decision | Not scheduled, as requested on 7 December 2026. |
+| Simulation videos | Complete | Rendered from saved trajectories by `doc/report/build_videos.py`: a success, a stall and all twelve history settings from one start. See [doc/videos](videos). |
 | Share code and reproducible outputs | Substantially complete locally | Notebook, local shortcuts, checkpoint hashes, protocols, caches and CSVs exist in the repository. Public delivery/submission and final author review remain to be done. |
 
 ## What changed from the proposal
@@ -58,6 +58,6 @@ The rubric grades the explanation and analysis; it does not specify a minimum si
 
 1. Review the final report, interpretations, citations, AI-assistance statement, author order and group number.
 2. Verify the PDF and Overleaf package are the versions containing all 13,500 simulator evaluations and the diagnostic.
-3. Submit or share the code/report as required by the course. No further planned experiment is pending; videos remain out of scope.
+3. Submit or share the code/report as required by the course. No further planned experiment is pending.
 
 The report and its editable sources are in [report](report/README.md). No extra training is needed to use the current report draft.

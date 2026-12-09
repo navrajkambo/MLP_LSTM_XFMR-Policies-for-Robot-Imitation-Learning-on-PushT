@@ -142,24 +142,7 @@ try:
 finally:
     env.close()
 
-# Compact result curves for the first of the rubric's two figure pages.
-full=pd.read_csv(DATA/'proposal_verified_summary.csv').set_index(['condition','model'])
-drift=pd.read_csv(DATA/'compounding_verified_summary.csv')
-palette={'MLP':'#a14c22','LSTM':'#256c9b','Transformer':'#4e7848'}
-fig,axes=plt.subplots(1,2,figsize=(6.4,2.0),layout='constrained')
-for model in ['MLP','LSTM','Transformer']:
-    cs=[f'history_k{k}' for k in [1,2,4,8]]
-    axes[0].errorbar(range(4),[100*full.loc[(c,model),'success_mean'] for c in cs],
-        yerr=[100*full.loc[(c,model),'success_std'] for c in cs],color=palette[model],marker='o',capsize=2,lw=1.2,label=model)
-    for k in [1,4]:
-        d=drift[(drift.condition==f'history_k{k}')&(drift.model==model)]
-        axes[1].plot(d.step/10,d.block_keypoint_rmse_mean,ls='--' if k==1 else '-',color=palette[model],lw=1.3)
-axes[0].set_xticks(range(4),['1','2','4','8']);axes[0].set(xlabel='Number of observations k',ylabel='Success (%)',ylim=(0,None))
-axes[0].legend(fontsize=7,frameon=False,loc='upper left');axes[1].set(xlabel='Simulation time (s)',ylabel='Difference from human replay\n(RMSE, coordinate units)')
-from matplotlib.lines import Line2D
-axes[1].legend([Line2D([0],[0],ls='--',color='black'),Line2D([0],[0],color='black')],['k=1','k=4'],fontsize=7,frameon=False,loc='upper left')
-for ax in axes:ax.tick_params(labelsize=8);ax.xaxis.label.set_size(8);ax.yaxis.label.set_size(8);ax.grid(alpha=.2)
-save(fig,'report_comparison_curves')
+# Result curves (Figure 3) are produced by build_result_curves.py.
 
 # Preserve the official RGB crest unchanged, including its original proportions.
 archive=DATA/'ubc_crest_rgb.zip'
@@ -172,4 +155,4 @@ if archive.is_file():
         download='https://assets.brand.ubc.ca/downloads/ubc_crest_rgb.zip',zip_sha256=sha(archive),
         member='ubc_crest_rgb/ubc-logo-2018-crest-blue-rgb72.jpg',image_sha256=sha(FIG/'ubc_crest_rgb.jpg'),
         modifications='None; embedded original RGB JPG with aspect ratio preserved.'),indent=2),encoding='utf-8')
-print('Rendered simulation, stalling and ending figures; prepared official RGB crest and compact comparison curves.')
+print('Rendered simulation, stalling and ending figures; prepared official RGB crest.')

@@ -6,9 +6,12 @@
 \usepackage{enumitem}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[hidelinks]{hyperref}
 \usepackage{caption}
+\usepackage[section]{placeins}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=3pt}
@@ -40,55 +43,77 @@
 \setcounter{page}{1}
 
 \section{Goal of Report}
-This project asks whether a longer observation history, together with a model that can use it, produces a better PushT imitation policy than an MLP that sees only the current state. We compare MLP, LSTM and Transformer policies with $k=1,2,4,8$ observations, shared episode splits and a common behavioral-cloning pipeline. We measure action-prediction error and how successfully the trained models place the block in simulation. Additional comparisons test the number of predicted actions, dropout and differences between the model's movements and a replay of human demonstrations.
+PushT is a simulated planar manipulation task: a circular pusher must push a T-shaped block onto a fixed T-shaped goal region (Figure~\ref{fig:task})~\cite{florence2021implicit,chi2023diffusionpolicy}. A test succeeds if block--goal overlap exceeds 95\% within 300 control steps (30\,s). This project asks whether a longer observation history, together with a model that can use it, produces a better PushT imitation policy than a multilayer perceptron (MLP) that sees only the current state. We compare MLP, long short-term memory (LSTM) and Transformer policies given the last $k=1,2,4,8$ observations, using shared episode splits and a common behavioral-cloning (BC) pipeline. We measure held-out action-prediction error, success when the trained model controls the simulator, and \emph{compounding error}: how far the model's closed-loop behaviour drifts from a replay of the human demonstration. Two further comparisons test the number of predicted actions and dropout.
 
 \section{Previous work done}
-Behavioral cloning learns to predict actions from expert demonstrations. During deployment, a model's actions change its next observations, so it can encounter states that differ from its training examples. Ross et al. analyze this sequential prediction problem and introduce dataset aggregation with expert feedback~\cite{ross2011dagger}. This motivates testing the model while it controls the simulation, rather than relying only on prediction error on recorded observations. We do not implement dataset aggregation or test its theoretical error bound.
+\textbf{Behavioral cloning and compounding error.} BC learns to predict expert actions from demonstrations by supervised learning. During deployment, the model's own actions determine its next observations, so small errors move it into states unlike its training examples, where errors grow. Ross et al.\ formalize this sequential prediction problem and introduce dataset aggregation (DAgger) with expert feedback~\cite{ross2011dagger}. This motivates evaluating models while they control the simulation, rather than relying only on prediction error on recorded observations. We do not implement dataset aggregation.
 
-Mandlekar et al. study offline human demonstrations across manipulation tasks and show that policy design and stopping criteria affect results~\cite{mandlekar2022whatmatters}. Their work motivates recurrent policies and evaluating task outcomes separately from validation loss. The official robomimic implementation includes Gaussian-mixture versions of feed-forward, recurrent and Transformer behavioral cloning~\cite{robomimicAlgorithms}. Our model uses this broad likelihood-learning idea, with a custom mixture over complete sequences of future actions.
+\textbf{Observation history.} Recurrent networks such as the LSTM~\cite{hochreiter1997lstm} and attention-based Transformers~\cite{vaswani2017attention} are standard ways to process a history of observations. More history is not automatically better for imitation. De Haan et al.\ show that policies can rely on nuisance features that correlate with the expert's action (``causal confusion'')~\cite{dehaan2019causal}. Wen et al.\ show that policies given observation histories can learn to repeat the previous action instead of responding to the state (``copycat'' behaviour), lowering training error while hurting control~\cite{wen2020copycat}. Mandlekar et al.\ study offline human demonstrations across manipulation tasks and find that recurrent policies help, and that validation loss is a poor guide for choosing checkpoints~\cite{mandlekar2022whatmatters}.
 
-Diffusion Policy predicts action sequences and distinguishes how many observations a model sees, how many actions it predicts, and how many it executes before observing again~\cite{chi2023diffusionpolicy}. ACT also predicts action sequences, using a generative Transformer for manipulation~\cite{zhao2023act}. These papers motivate our sequence predictions; our model implements neither diffusion nor ACT's conditional VAE or temporal ensembling.
+\textbf{Multimodal actions and action sequences.} Humans solve the same state in different ways, so a single squared-error prediction can average distinct actions. Mixture density networks predict a Gaussian mixture instead~\cite{bishop1994mdn}; robomimic provides mixture versions of feed-forward, recurrent and Transformer BC~\cite{robomimicAlgorithms}. Implicit BC argues that explicit regression policies struggle with multimodal and discontinuous behaviour; Chi et al.\ adapted PushT from that work~\cite{florence2021implicit,chi2023diffusionpolicy}. Diffusion Policy predicts action sequences and separates how many observations a model sees, how many actions it predicts and how many it executes before observing again~\cite{chi2023diffusionpolicy}. ACT also predicts action sequences with a generative Transformer~\cite{zhao2023act}. We use a mixture over complete action sequences, but implement neither diffusion nor ACT's conditional variational autoencoder.
 
-The Transformer uses the attention architecture introduced by Vaswani et al.~\cite{vaswani2017attention}. Keeping the action output and training procedure shared lets us compare history lengths within each architecture, as well as compare architectures at the same history length.
+\textbf{Gap.} Prior PushT results study history inside larger pipelines (implicit models, diffusion, action chunking). To our knowledge, none isolates history length across MLP, LSTM and Transformer backbones that share the same output head, data splits and training procedure. That controlled comparison is the contribution of this project.
 
 \section{Strategy}
-We use the pinned LeRobot PushT keypoint dataset~\cite{pushtdataset}: 206 demonstrations and 25,650 frames at 10\,Hz. Five test folds each reserve 10\% of the remaining episodes for validation. We first vary history while predicting $H=8$ actions and using dropout 0.1. At $k=4$, we then separately test $H=1$ and dropout 0. Thus, each comparison changes one setting while holding the others fixed; we test six settings rather than all 16 combinations of history, prediction length and dropout. Three architectures, five folds and three seeds give 270 checkpoints. The same 50 initial states per checkpoint give 13,500 simulation tests, including 4,500 compatible reused outcomes.
+We use the LeRobot PushT keypoint dataset~\cite{pushtdataset} at a fixed revision: 206 human demonstrations and 25,650 frames at 10\,Hz. Each frame contains the pusher position, eight block landmarks (the corners of the T's two rectangles) and the human's commanded pusher position. Episodes are divided into five folds. For each fold, the held-out fold (41--42 episodes) measures offline prediction error, 17 episodes are used for validation and early stopping, and 147--148 for training; normalization uses training frames only. Simulator tests use the same 50 fixed initial states for every model, so in simulation the five folds act as five resampled training sets rather than independent test sets.
 
-\clearpage
+We first vary history ($k=1,2,4,8$) while predicting $H=8$ actions with dropout 0.1. At $k=4$, we then separately test $H=1$ and dropout 0. Each comparison changes one setting; we test six settings rather than all 16 combinations. Three architectures, six settings, five folds and three seeds give 270 checkpoints and $270\times50=13{,}500$ simulator tests ($k=1$ and $k=4$ outcomes come from an earlier run with identical checkpoints and starts). We average the 50 starts for each checkpoint and the five folds within each seed, and report mean $\pm$ sample standard deviation (SD) across the three seed averages. For key contrasts we also give 95\% intervals: a $t$-interval over the three seeds, and a bootstrap over the 50 shared starts (10,000 resamples). The first reflects training variability, the second start-to-start variability. These contrasts are exploratory; we apply no multiple-comparison correction.
+
 \section{What Methods Worked}
 \subsection{Pseudo-code description}
 \begingroup\small
-\begin{enumerate}
-\item \textbf{Validate demonstrations.} Check feature dimensions, episode ordering and the meaning of final rows. Preserve the final recorded action; exclude only targets beyond the recording.
-\item \textbf{Split by episode.} With split seed 42, construct five test folds. Each fold has 17 validation, 147--148 training and 41--42 test episodes; share these splits across conditions.
-\item \textbf{Group observations using only current and past information.} Use the last $k\in\{1,2,4,8\}$ observations, repeating the initial frame when necessary. Predict $H=8$ actions, or $H=1$ in its comparison. Exclude future observations and previous expert actions from inputs; fit normalization using training frames only.
-\item \textbf{Train the policy.} Attach the same four-component mixture output to each backbone. During training, slightly vary the pusher position using normally distributed noise with standard deviation 3 coordinate units. Apply the same change throughout each input group, then recompute the relative inputs and targets. Optimize the loss defined below.
-\item \textbf{Select checkpoints.} For seeds 0, 1 and 2, save the weights with the lowest validation negative log-likelihood (NLL). Stop after ten epochs without improvement or 100 epochs. Also measure held-out action mean squared error (MSE).
-\item \textbf{Test in simulation.} For starts 60000--60049, predict $H$ pusher targets, execute the first, observe the resulting state and predict again. Keep trained weights fixed. Stop on environment termination, time limit or 300 steps; save trajectories and outcomes.
-\item \textbf{Aggregate and compare.} Average starts per checkpoint and folds within each seed. Report the mean and sample standard deviation (SD) across three seeds; compare with MLP $k=1$ and each architecture's own $k=1$ result.
-\end{enumerate}
+\begin{algorithm}[h!]
+\caption{Train one checkpoint (architecture, history $k$, horizon $H$, dropout, fold, seed)}\label{alg:train}
+\begin{algorithmic}[1]
+\State Fit $\mu_x,\sigma_x,\sigma_a$ on the fold's training frames; initialize weights $\theta$ from the seed
+\For{each frame $t$ of each training episode}
+  \State $X_t\gets[x_{t-k+1},\ldots,x_t]$, repeating the episode's first frame when $t-k+1<0$
+  \State targets $\tilde y_{t,j}$ for $j=0,\ldots,H-1$; mask $M_{t,j}\gets1$ if command $t+j$ was recorded, else 0
+\EndFor
+\For{epoch $=1,\ldots,100$}
+  \For{each minibatch of 256 windows}
+    \State $\delta\sim\mathcal N(0,3^2I)$ per window; shift the pusher by $\delta$ in all $k$ frames; recompute $x$ and $\tilde y$
+    \State $(\pi,\mu,\sigma)\gets f_\theta(\tilde X)$; \ $\theta\gets$ Adam step on $\mathcal L_{\mathrm{BC}}$ (Eq.~\ref{eq:loss}), gradient norm clipped at 1
+  \EndFor
+  \State Save $\theta^\ast\gets\theta$ if validation NLL improved; \textbf{stop} after 10 epochs without improvement
+\EndFor
+\State \Return $\theta^\ast$
+\end{algorithmic}
+\end{algorithm}
+\vspace{-8pt}
+\begin{algorithm}[h!]
+\caption{Closed-loop simulator test of $\theta^\ast$ from start $s\in\{1,\ldots,50\}$}\label{alg:test}
+\begin{algorithmic}[1]
+\State Reset the simulator with seed $s$; history buffer $\gets[x_0]$
+\For{$t=0,\ldots,299$}
+  \State $X\gets$ last $k$ buffer entries (repeat the first if fewer); $(\pi,\mu,\sigma)\gets f_{\theta^\ast}(\tilde X)$
+  \State $m^\ast\gets\arg\max_m\pi_m$; \ $a_t\gets u_t+\sigma_a\odot\mu_{m^\ast,0}$ \Comment{first action of the best candidate}
+  \State Step the simulator with $a_t$; \textbf{if} overlap $>95\%$ \textbf{return} success; append $x_{t+1}$ to the buffer
+\EndFor
+\State \Return failure
+\end{algorithmic}
+\end{algorithm}
 \endgroup
 
 \subsection{Explanation of Method Used and results}
-\textbf{Inputs and targets.} Let $u_t\in\R^2$ be the current pusher position, $b_{i,t}\in\R^2$ the position of block landmark $i$, and $a_t\in\R^2$ the human's commanded pusher target at time $t$. The command is a requested position, not the block position or the pusher's actual next position. We construct
+\textbf{Inputs and targets.} Let $u_t\in\R^2$ be the current pusher position, $b_{i,t}\in\R^2$ the position of block landmark $i$, and $a_t\in\R^2$ the human's commanded pusher position at time $t$ (a requested position, not the pusher's actual next position). Coordinates lie in a $512\times512$ workspace. With training-time pusher noise $\delta$ ($\delta=0$ at test time), we construct
 \begin{equation}
 \begin{split}
- x_t&=[u_t,b_{1,t}-u_t,\ldots,b_{8,t}-u_t],\\
+ \hat u_t&=u_t+\delta,\qquad x_t=[\hat u_t,\,b_{1,t}-\hat u_t,\ldots,b_{8,t}-\hat u_t],\\
  \tilde x_t&=(x_t-\mu_x)\oslash\sigma_x,\qquad
- \tilde y_{t,j}=(a_{t+j}-u_t)\oslash\sigma_a.
+ \tilde y_{t,j}=(a_{t+j}-\hat u_t)\oslash\sigma_a.
 \end{split}
 \end{equation}
-Here $x_t$ contains 18 raw features; $\tilde x_t$ is their standardized version, using training means $\mu_x$ and standard deviations $\sigma_x$. The target $\tilde y_{t,j}$ is future command $j$ expressed as an offset from the \emph{same current} $u_t$, divided coordinate by coordinate ($\oslash$) by training action standard deviations $\sigma_a$. Targets are not mean-centered. Absolute pusher position retains information about the fixed goal. Histories span 0, 0.1, 0.3 or 0.7 seconds; the LSTM resets for each group.
+Here $x_t$ contains 18 raw features and $\tilde x_t$ is their standardized version. The target $\tilde y_{t,j}$ is future command $j$ expressed as an offset from the \emph{same current} pusher position, divided coordinate by coordinate ($\oslash$) by $\sigma_a$, the training SD of the absolute commands. Targets are not mean-centered; the absolute pusher position is kept as an input because the goal is fixed. Histories span 0, 0.1, 0.3 or 0.7\,s; the LSTM state is reset for each window.
 
-\textbf{Networks.} The MLP flattens the observations into two 128-unit ReLU layers. The LSTM uses two layers with 64 hidden units. The Transformer uses two layers, 64-dimensional observation representations, four attention heads, 128-unit feed-forward layers and a mask preventing access to future observations. Models have 28,436--77,252 trainable parameters, below the proposal's one-million limit. They are not exactly parameter matched. Original experiments used MSE; final-study checkpoints use the lowest validation NLL, with MSE retained as an evaluation measure.
+\textbf{Networks.} The MLP flattens the $k\times18$ inputs into two 128-unit ReLU layers. The LSTM uses two layers with 64 hidden units. The Transformer uses two layers, 64-dimensional token embeddings with learned positions, four attention heads, 128-unit feed-forward layers and a causal mask over the history; the output is read from the current (last) token. Models have 28,436--77,252 trainable parameters (all below one million); they are not exactly parameter matched (Figure~\ref{fig:arch}). Original experiments used MSE; final-study checkpoints use the lowest validation NLL, with MSE retained as an evaluation measure.
 
-\clearpage
 \textbf{Why we changed the loss.} Our original models used MSE to predict a single pusher target. After observing stalling, we considered reinforcement learning with temporal-difference updates, as studied in UBC CPEN 502. A value network could still use squared-error training, but its targets would depend on rewards and estimated future value~\cite{sutton2018reinforcement}. That would change the task from pure behavioral cloning to reinforcement learning. Both approaches can use backpropagation, and MSE remains a valid behavioral-cloning loss. We instead continued learning only from demonstrations and changed the output distribution and loss; we did not run an RL experiment.
 
-\textbf{Four candidate action sequences.} A single MSE prediction can average different demonstrated actions into a command that is not useful. A Gaussian mixture can represent several possible action sequences. For the input group $X_t=[\tilde x_{t-k+1},\ldots,\tilde x_t]$, the network predicts four weights $\pi_m$ (positive and summing to one), four candidate sequences of mean offsets $\mu_{mjd}$, and positive spreads $\sigma_{mjd}$. Index $m$ selects a candidate, $j$ a future action, and $d$ its horizontal or vertical coordinate. A larger spread assigns reasonable likelihood to a wider range of commands. One candidate covers the \emph{entire} predicted sequence.
+\textbf{Four candidate action sequences.} A single MSE prediction can average different demonstrated actions into a command that is not useful. A Gaussian mixture can represent several possible action sequences. For the input window $X_t=[\tilde x_{t-k+1},\ldots,\tilde x_t]$, the network predicts four weights $\pi_m$ (positive and summing to one), four candidate sequences of mean offsets $\mu_{mjd}$, and positive spreads $\sigma_{mjd}$. Index $m$ selects a candidate, $j$ a future action, and $d$ its horizontal or vertical coordinate. Each candidate is a complete $H$-step sequence, so the model chooses between whole plans rather than mixing actions from different candidates.
 
 \textbf{Loss, step by step.}
-\begin{enumerate}[itemsep=5pt]
+\begin{enumerate}[itemsep=3pt]
 \item \textbf{Score each recorded coordinate.} A Gaussian assigns high density when the human's scaled offset is near the predicted mean, relative to its spread:
 \begin{equation}
  \log\mathcal N(y;\mu,\sigma^2)
@@ -100,32 +125,31 @@ The spread term discourages making every prediction arbitrarily uncertain.
  s_{nm}=\log\pi_{nm}+\sum_{j=0}^{H-1}M_{nj}\sum_{d=1}^{2}
  \log\mathcal N(\tilde y_{njd};\mu_{nmjd},\sigma_{nmjd}^2).
 \end{equation}
-The mask $M_{nj}$ equals one when the future command exists, and zero beyond the recording. Thus, missing future commands add no penalty.
+The mask $M_{nj}$ is one when the future command exists and zero beyond the recording, so missing commands add no penalty.
 \item \textbf{Combine candidates and minimize NLL.} Add the four candidate densities, take their negative log, and normalize by the number of available coordinate targets in a batch of $N$ examples:
-\begin{equation}
+\begin{equation}\label{eq:loss}
  \mathcal L_{\mathrm{BC}}=-\frac{\sum_{n=1}^N\log\left[\sum_{m=1}^4\exp(s_{nm})\right]}
  {2\sum_{n,j}M_{nj}}.
 \end{equation}
-We use NLL so the model can learn several plausible command sequences instead of fitting only one averaged target. All components can contribute during training. This loss imitates human commands; it does not directly minimize block-to-goal distance.
+This loss imitates human commands; it does not directly minimize block-to-goal distance.
 \end{enumerate}
 
-\textbf{Training and use.} Adam uses learning rate $10^{-3}$, weight decay $10^{-4}$, batch size 256 and gradient-norm clipping at 1. For control, select the candidate sequence with the largest predicted weight. Convert its mean offsets back to pusher target positions by undoing scaling and adding the current pusher position. Execute its first command, observe again and repeat. We do not average the four candidates. The output has 132 values for $H=8$, or 20 for $H=1$.
+\textbf{Training and use.} Adam uses learning rate $10^{-3}$, weight decay $10^{-4}$ and batch size 256 (Algorithm~\ref{alg:train}). For control, we take the highest-weight candidate, convert its first mean offset back to a pusher position, execute it, observe again and repeat (Algorithm~\ref{alg:test}). We do not average or sample candidates. The output has 132 values for $H=8$, or 20 for $H=1$.
 
-\clearpage
-\begin{figure}[ht!]
+\begin{figure}[t!]
 \centering
 \includegraphics[width=\linewidth]{figures/simulation_task.pdf}
-\caption{\textbf{PushT task in simulation.} A blue circular pusher moves the gray block onto the green goal. These saved LSTM $k=8$ frames show an initial state, an intermediate placement and success (96.8\% block-goal overlap). This is one illustrative successful test: fold 0, training seed 0, start 60004, not the average outcome.}\label{fig:task}
+\caption{\textbf{PushT task in simulation.} A blue circular pusher moves the gray block onto the green goal (labelled ``Target'' in panel a). These saved LSTM $k=8$ frames show an initial state, an intermediate placement and success (96.8\% block--goal overlap). One illustrative successful test (fold 0, seed 0, start 60004), not the average outcome.}\label{fig:task}
 \end{figure}
-\begin{figure}[ht!]
+\begin{figure}[h!]
 \centering
-\begin{tikzpicture}[node distance=4mm and 4mm,>=Latex,
-box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt},arr/.style={->,thick}]
-\node[box,text width=12cm] (input) {Current and past observations: $k\times18$ normalized features};
-\node[box,text width=3.6cm,below=of input] (lstm) {LSTM\\2 layers, hidden size 64};
-\node[box,text width=3.6cm,left=of lstm] (mlp) {MLP\\128 units $\rightarrow$ 128 units};
-\node[box,text width=3.6cm,right=of lstm] (tf) {Transformer\\2 layers, 4 attention heads};
-\node[box,text width=12cm,below=of lstm] (head) {Shared output: 4 candidate action sequences, weights and spreads\\Train with NLL; in simulation, execute the first command of the highest-weight candidate};
+\begin{tikzpicture}[node distance=3mm and 4mm,>=Latex,
+box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=3pt,minimum height=0.95cm},arr/.style={->,thick}]
+\node[box,text width=13cm] (input) {Current and past observations: $k\times18$ normalized features};
+\node[box,text width=4cm,below=of input] (lstm) {LSTM\\2 layers, hidden size 64};
+\node[box,text width=4cm,left=of lstm] (mlp) {MLP\\128 units $\rightarrow$ 128 units};
+\node[box,text width=4cm,right=of lstm] (tf) {Transformer\\2 layers, 4 heads};
+\node[box,text width=13cm,below=of lstm] (head) {Shared output: 4 candidate action sequences, weights and spreads\\Train with NLL; in simulation, execute the first command of the highest-weight candidate};
 \draw[arr] (input.south) -- (lstm.north);
 \draw[arr] (input.south -| mlp.north) -- (mlp.north);
 \draw[arr] (input.south -| tf.north) -- (tf.north);
@@ -133,52 +157,72 @@ box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt},arr
 \draw[arr] (lstm.south) -- (head.north);
 \draw[arr] (tf.south) -- (head.north -| tf.south);
 \end{tikzpicture}
-\par\vspace{0.15in}
-\includegraphics[width=\linewidth]{figures/report_comparison_curves.pdf}
-\caption{\textbf{Shared architecture design and history comparisons.} Each model uses the same type of output. Left: success versus history length, with $H=8$ and dropout 0.1; error bars show sample SD across three seed averages. Right: how far the simulated block's landmarks differ from a replay of the human's movements at the same elapsed time. Root mean squared error (RMSE) is measured per coordinate across 16 landmark coordinates. Dashed lines use $k=1$; solid lines use $k=4$. A different valid route or speed can also increase this difference, so it is not itself a task-failure measure.}\label{fig:method}
+\caption{\textbf{Shared architecture.} Only the backbone changes between models; inputs, output head, loss and training procedure are shared.}\label{fig:arch}
 \end{figure}
 
-\clearpage
-\begin{minipage}[t][0.59\textheight][t]{\linewidth}
-\textbf{Simulation results.} Success means exceeding 95\% raw block-goal overlap during a test, distinct from normalized environment reward. Each table cell contains 750 tests from 15 checkpoints using the same 50 starts.
-\begin{center}
-\small\setlength{\tabcolsep}{4pt}
-\input{results_table.tex}
-\captionof{table}{Success (\%), mean $\pm$ sample SD across three seed averages, each averaging five folds and 50 starts. Histories use $H=8$ and dropout 0.1; the final two rows change one setting at $k=4$.}\label{tab:main}
-\end{center}
-LSTM $k=8$ succeeds on 89/750 tests, exceeding MLP $k=1$ by $10.93\pm3.06$ percentage points and its own $k=1$ by $10.67\pm3.61$, improving in all three seed averages. However, $k=8$ versus $k=4$ gains only $1.60\pm5.56$ points and loses in two seeds. More history is not uniformly better: MLP peaks at $k=2$ and Transformer at $k=4$. LSTM $H=1$ has lower first-action MSE than $H=8$ (60.3 versus 141.9), yet succeeds on 0/750 versus 77/750 tests.
+\textbf{Simulation results.} Table~\ref{tab:main} reports success. LSTM $k=8$ succeeds on 89/750 tests, exceeding MLP $k=1$ by 10.9 percentage points (Table~\ref{tab:contrast}; paired $t$-test over seeds $p=0.025$). For the LSTM, every history length helps: $k=2$, 4 and 8 beat $k=1$ by 7.5, 9.1 and 10.7 points, in all three seeds. However, $k=2$, 4 and 8 cannot be distinguished ($k=8$ versus $k=4$: $+1.6$ points, start interval $[-1.2,4.4]$, better in only one seed). The MLP and Transformer show no consistent history trend: all MLP settings stay at or below 3.5\%, and Transformer means are highest at $k=4$--8 but within seed variability of $k=1$. Predicting one action ($H=1$) almost never succeeds, and removing dropout lowers LSTM success from 10.3\% to 1.7\%. Average final overlap rises with LSTM history from 17.6\% ($k=1$) to 62.0\% ($k=8$).
 
-\textbf{Errors after the model takes control.} We compared predictions using observations from human replay with predictions when the model controls the pusher and sees the states resulting from its own commands. No learning occurs during either test. The diagnostic covers 90 $k=1/4$ checkpoints and 270 ten-second cases from 15 held-out demonstration starts. LSTM's block-path RMSE falls from $84.8\pm7.3$ at $k=1$ to $59.6\pm3.3$ at $k=4$ (29.7\% lower, improving in all seed averages). Transformer improves less consistently (79.0 to 70.9); MLP changes little (88.6 to 87.1). Figure~\ref{fig:method} shows these differences over time.
+\begin{table}[h!]
+\centering\small\setlength{\tabcolsep}{4pt}
+\begin{minipage}[t]{0.49\linewidth}\centering
+\resizebox{\linewidth}{!}{\input{results_table.tex}}\\[2pt]
+(a) Simulator success (\%)
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+\resizebox{\linewidth}{!}{\input{offline_mse_table.tex}}\\[2pt]
+(b) Held-out first-action MSE (coordinate units$^2$)
 \end{minipage}
-\section{What did not work}
-\textbf{Original regression models stalled.} A matched LSTM pilot improved from 0/50 successes to 23/50 after repairs, but coordinates, outputs, prediction length, training noise and stopping rules changed together. We cannot isolate the effect of the loss. The pilot's 46\% success did not generalize to the main study.
+\caption{Mean $\pm$ SD across three seed averages (each averaging five folds; success also averages 50 starts, 750 tests per cell). Histories use $H=8$ and dropout 0.1; the final two rows change one setting at $k=4$.}\label{tab:main}
+\end{table}
 
-\textbf{Stalling remained.} Figure~\ref{fig:stall} shows the model requesting almost the pusher's current position despite missing the goal. Even LSTM $k=8$ fails on 88.1\% of tests, with 24.4\% stalled endings. Predicting only one action rarely succeeds. Removing dropout reduces LSTM/Transformer success to 1.73\%; MLP improves slightly. A small development comparison of executing 1, 2 or 4 actions gave 2/30, 4/30 and 2/30 successes, without a clear overall improvement.
+\textbf{Offline error does not predict control.} Table~\ref{tab:main}b shows that history sharply lowers held-out prediction error for every architecture. The MLP benefits most offline (326.6 to 67.9 from $k=1$ to $k=2$), yet it has the lowest success. Across the 15 $H=8$ settings, first-action MSE and success are unrelated (Spearman $\rho=0.12$, $p=0.68$). Including $H=1$, the correlation is \emph{positive} ($\rho=0.47$): lower prediction error goes with lower success. We hypothesize that the flattened MLP uses history mainly to extrapolate the recent pusher motion, which predicts the next command well on recorded data but does not respond to the block when the model is in control, the copycat effect described by Wen et al.~\cite{wen2020copycat}. The LSTM has higher offline error but stalls far less (67.2\% of $k=1$ tests end stalled versus 24.4\% at $k=8$; stalling is defined in Section~\ref{sec:fail}).
 
-\textbf{Endings and evaluation limits.} Seven demonstrations reached success only after their last recorded command (Figure~\ref{fig:ending}); its next observation was absent. We retained these commands. All six diagnostic settings have larger command errors when controlling simulation. For LSTM $k=4$, MSE rises from 92.8 on human-replay states to 15,248.3 when controlling simulation. Another valid route or speed can also increase error. Only three seeds and 50 unique starts were tested. SDs do not establish significance. Model sizes differ; further tuning needs new test starts.
+\begin{table}[h!]
+\centering\small\setlength{\tabcolsep}{4pt}
+\input{statistics_table.tex}
+\caption{Paired success differences (percentage points). Seed interval: 95\% $t$-interval over three seed averages. Start interval: 95\% bootstrap over the 50 shared starts, each averaged over 15 checkpoints. Seed intervals are wide because only three seeds were trained.}\label{tab:contrast}
+\end{table}
 
-\clearpage
-\begin{figure}[ht!]
+\textbf{Comparison with published PushT results.} Chi et al.\ score PushT by the average maximum goal coverage over a test (coverage$/0.95$, capped at 1), not by success. On this score, LSTM $k=8$ reaches $0.81\pm0.03$ (LSTM $k=1$: $0.39\pm0.02$), compared with their state-based results of 0.67/0.61 for LSTM-GMM, 0.79/0.70 for BET, 0.90/0.84 for Implicit BC and 0.95/0.91 for Diffusion Policy (best/average of the last ten checkpoints)~\cite{chi2023diffusionpolicy}. Start states, checkpoint selection and amount of training data differ, so the comparison is approximate. It shows that our policies usually bring the block near the goal but rarely complete the final alignment needed for 95\% overlap.
+
+\textbf{Compounding error.} We compared each model's commands on recorded human states (no compounding) with its commands while it controls the pusher from the same start, for 90 checkpoints ($k=1$ and $k=4$) and 15 held-out demonstration starts (270 cases). After 10\,s, LSTM block-landmark RMSE from the human replay falls from $84.8\pm7.3$ ($k=1$) to $59.6\pm3.3$ ($k=4$), 29.7\% lower and lower in all seeds (Figure~\ref{fig:curves}c). The gain appears only after about 6\,s; earlier, $k=4$ is slightly worse. The Transformer improves less consistently (79.0 to 70.9) and the MLP shows no consistent change (88.6 to 87.1).
+
+\begin{figure}[h!]
 \centering
-\includegraphics[width=\linewidth]{figures/simulation_stall.pdf}
-\par\vspace{0.08in}
-\includegraphics[width=\linewidth]{figures/stall_overlap.pdf}
-\caption{\textbf{A stalled policy after partial progress.} LSTM $k=4$, fold 0, seed 0, start 60004. The red cross marks the requested pusher position. Placement worsens from 68.8\% overlap at 15 seconds to 52.2\%, then remains almost unchanged. During the final five seconds, average pusher movement per step is 0.00032 coordinate units and the average distance to its requested target is 0.00046. The model is asking for almost no movement. This is an illustrative saved failure, not an estimate of all failures.}\label{fig:stall}
-\end{figure}
-\begin{figure}[ht!]
-\centering
-\includegraphics[width=\linewidth]{figures/simulation_ending.pdf}
-\caption{\textbf{The final command can still matter.} Human demonstration 20: the last recorded observation has 86.7\% overlap. Replaying its final recorded pusher command raises overlap to 96.6\%, crossing the 95\% success threshold. The resulting next observation is not stored in the demonstration. Treating the last command as a dummy terminal row would discard a useful training target. Frames use the simulator renderer; the final placement is reconstructed by replay.}\label{fig:ending}
+\includegraphics[width=\linewidth]{figures/report_comparison_curves.pdf}
+\caption{\textbf{History comparisons.} (a) Success versus history length ($H=8$, dropout 0.1); error bars show SD across the three seed averages, dots show individual seeds. (b--d) Root mean squared error (RMSE) between the simulated block landmarks and a replay of the human's movements at the same elapsed time, per coordinate across 16 landmark coordinates; bands show $\pm1$ SD across seeds. A different valid route or speed also increases this difference, so it is not itself a failure measure.}\label{fig:curves}
 \end{figure}
 
-\clearpage
+\section{What did not work}\label{sec:fail}
+\textbf{Regression policies stalled.} Our first policies predicted one pusher target with MSE (Section~4.2) and stalled near the block. A matched LSTM pilot improved from 0/50 to 23/50 successes after the changes in Section~4, but coordinates, output distribution, prediction length, training noise and stopping rule changed together, so we cannot attribute the gain to the loss alone. The pilot's 46\% (95\% interval 33--60\%) came from one checkpoint on 50 starts and did not generalize: the main study's best mean is 11.9\%.
+
+\textbf{Stalling remained the main failure.} We call an ending stalled when, over the last 5\,s, the pusher moves less than 0.1 coordinate units per step on average and stays within 0.1 units of its own command (Figure~\ref{fig:stall}). \emph{Observation:} stalling ends 67.2\% of LSTM $k=1$ tests and 24.4\% of LSTM $k=8$ tests. \emph{Hypothesis:} if the policy commands its current position, the next observation is unchanged; because we always execute the highest-weight candidate without sampling, the policy then repeats the same command indefinitely, a fixed point it cannot leave. Longer history can help avoid entering this state, but once all $k$ frames are identical it cannot help to escape. \emph{Evidence:} conditions with more stalling have lower success. Removing dropout raises LSTM stalling from 43.6\% to 70.7\%, and $H=1$ gives 63.1\%. \emph{Next steps:} sample from the mixture when the pusher stops, or collect DAgger-style recovery demonstrations from stalled states~\cite{ross2011dagger}.
+
+\textbf{Lower offline error, worse control.} Predicting one action ($H=1$) has the lowest first-action MSE (LSTM: 60.3 versus 141.9) yet succeeds on 0/750 LSTM tests, with only 13.2\% final overlap. Removing dropout also lowers LSTM error (118.3) while success falls from 10.3\% to 1.7\%. We think both changes fit the recorded data more closely without making the model robust to its own errors; an $H=8$ target also forces each candidate to stay consistent over 0.8\,s. We did not test these explanations. Selecting checkpoints by validation NLL therefore favoured models that control poorly.
+
+\textbf{Executing several actions did not help.} Executing 1, 2 or 4 predicted actions before re-planning gave 2/30, 4/30 and 2/30 successes in a small development test, too few to conclude anything.
+
+\textbf{Final recorded commands.} Seven demonstrations reach success only after their last recorded command, whose resulting observation is not stored (Figure~\ref{fig:ending}). We kept these commands as targets rather than discarding them as terminal rows.
+
+\textbf{Evaluation limits.} Only three seeds were trained, so seed intervals are wide. The 50 starts were also inspected during development, so the best settings may look slightly better than on new starts. Model sizes differ. Command MSE for LSTM $k=4$ rises from 92.8 on recorded states to 15,248.3 at 10\,s under its own control, but a valid different route or speed also counts as error.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/simulation_stall.pdf}
+\par\vspace{0.04in}
+\includegraphics[width=0.62\linewidth]{figures/stall_overlap.pdf}
+\caption{\textbf{A stalled policy after partial progress.} LSTM $k=4$, fold 0, seed 0, start 60004. The red cross marks the commanded pusher position. Overlap peaks at 73.0\% (15.4\,s), falls to 52.2\% and then stops changing. During the last five seconds, the pusher moves 0.0003 coordinate units per step on average (the workspace is 512 units wide) and stays 0.0005 units from its command. Illustrative, not an estimate over all failures.}\label{fig:stall}
+\vspace{0.08in}
+\includegraphics[width=0.48\linewidth]{figures/simulation_ending.pdf}
+\caption{\textbf{The final command can still matter.} Human demonstration 20: the last recorded observation has 86.7\% overlap. Replaying its final recorded pusher command raises overlap to 96.6\%, crossing the success threshold; the resulting observation is not stored in the dataset. Frames use the simulator renderer; the final placement is reconstructed by replay.}\label{fig:ending}
+\end{figure}
+
 \section{Conclusions and Future work}
-The completed 270-checkpoint, 13,500-test study supports a history benefit most consistently for the LSTM. Its success rises from 1.20\% at $k=1$ to the highest observed mean, 11.87\% at $k=8$, with final overlap increasing from 17.6\% to 62.0\%. However, $k=8$ is not consistently better than $k=4$ across seeds. MLP and Transformer gains depend on history length. Predicting only one action rarely succeeds, and dropout helps LSTM and Transformer more clearly than MLP. Offline prediction error alone is inadequate for selecting a useful policy.
+History helps the LSTM most clearly. With any history ($k\ge2$), LSTM success rises from 1.2\% to 8.7--11.9\% in every seed, final overlap rises from 17.6\% to 62.0\%, stalling falls, and with $k=4$ the block follows the demonstrated path more closely after 6\,s. We cannot distinguish $k=2$, 4 and 8. The MLP and Transformer show no consistent history trend, even though history strongly reduces their offline error. Offline prediction error is therefore a poor guide for selecting a control policy. Predicting one action or removing dropout makes control much worse. Absolute success stays low, although the coverage score of LSTM $k=8$ is comparable to published BC baselines.
 
-The diagnostic shows that longer history helps the LSTM follow the demonstrated block movements more closely, although models still make large errors when controlling the pusher in simulation. Future work could test combinations of factors, add expert recovery examples and confirm selected policies on new starts. A learned dynamics model with a future-keypoint goal loss is another possible extension, not implemented here. Due to time constraints, simulation videos were not included in the final submission.
+Each remaining failure suggests a next step. To address stalling: sample from the mixture when the pusher stops, and add DAgger-style recovery demonstrations. To select better models: choose checkpoints by short simulator tests instead of validation NLL, and confirm the chosen policy on new starts. To complete the study: test combinations of factors, use more seeds, and train a learned dynamics model with a goal-based loss. Simulation videos of a success, a stall and all twelve history settings from one start are available at \url{https://github.com/navrajkambo/MLP_LSTM_XFMR-Policies-for-Robot-Imitation-Learning-on-PushT/tree/main/doc/videos}.
 
-\small\textit{AI assistance.} An LLM assisted with analysis and preparation of this report draft. A coding agent assisted with implementation, troubleshooting and analysis, including suggestions for an alternative loss function after the initial policies stalled.
-\normalsize
+\paragraph{AI assistance.} An LLM assisted with analysis and preparation of this report draft. A coding agent assisted with implementation, troubleshooting and analysis, including suggestions for an alternative loss function after the initial policies stalled. Claude (Anthropic) was used to review the report and code against the course rubric, to check reported numbers against the saved results, and in revision to compute the confidence intervals and render the simulation videos from saved trajectories.
 
 \clearpage
 \section{References}
