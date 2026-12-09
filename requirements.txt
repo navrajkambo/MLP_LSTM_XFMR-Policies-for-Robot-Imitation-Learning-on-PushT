@@ -1,0 +1,28 @@
+# Python 3.10 (the study used Python 3.10.9).
+# Exact versions below are the ones recorded in the experiment protocol files
+# (e.g. doc/report/data/history_simulator_protocol.json). Packages without a recorded
+# version use the ranges from the notebook's runtime-dependencies cell.
+#
+# PyTorch with CUDA 12.8 must come from the PyTorch index, so install it first:
+#   pip install torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cu128
+# then:
+#   pip install -r requirements.txt
+
+# --- Training and simulator evaluation (notebook) ---
+torch==2.11.0
+torchvision==0.26.0
+numpy==2.2.6
+pandas==2.3.3
+gymnasium==1.4.0
+gym-pusht==0.1.8
+pymunk==6.11.1
+huggingface_hub>=0.34,<3
+pyarrow>=17,<26
+matplotlib
+tqdm
+
+# --- Report statistics, figures and videos (doc/report/*.py) ---
+scipy
+shapely
+imageio
+imageio-ffmpeg

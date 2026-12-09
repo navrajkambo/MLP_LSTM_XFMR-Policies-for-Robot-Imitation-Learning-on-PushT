@@ -1,0 +1,128 @@
+{
+  "start": 60004,
+  "fold": 0,
+  "training_seed": 0,
+  "fps": 10,
+  "rendering": "Render simulation videos from saved PushT trajectories (no simulator or model needed).",
+  "note": "Illustrative single start, chosen to match the report figures; not aggregate performance.",
+  "videos": {
+    "lstm_k8_success": [
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/runs/b887203255d474a6/015_LSTM_fold0_seed0/episode_60004.json",
+        "sha256": "d4a5380d68ba570f308ea3f676dbcd4ea6dbd4478e299f8c426876a0093e3872",
+        "success": true,
+        "final_coverage": 0.9682347680808895,
+        "steps": 190,
+        "max_coverage_check_error": 2.957299872763386e-07
+      }
+    ],
+    "lstm_k4_stall": [
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/simulator/ae283dd76edc2318/runs/173b5294109822af/015_LSTM_fold0_seed0/episode_60004.json",
+        "sha256": "9a979ca32be113ae0a62947a1a18555f112e92d778b95ab10f6c89d9eb99a50e",
+        "success": false,
+        "final_coverage": 0.5220587735730771,
+        "steps": 300,
+        "max_coverage_check_error": 2.4342551729894524e-07
+      }
+    ],
+    "history_comparison_grid": [
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/simulator/ae283dd76edc2318/runs/ae5c9735c8ca0aef/000_MLP_fold0_seed0/episode_60004.json",
+        "sha256": "730d23da666718b8701b3a23741236f58cf22baf1409de23666d1bc80e04ea03",
+        "success": false,
+        "final_coverage": 0.0,
+        "steps": 300,
+        "max_coverage_check_error": 0.0
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/runs/acdd5a2957cbd357/000_MLP_fold0_seed0/episode_60004.json",
+        "sha256": "a05f978e85ea70d09666f4717994a9b3af5c16d8529ccacc7164624bfb92eeea",
+        "success": false,
+        "final_coverage": 0.25487520508994715,
+        "steps": 300,
+        "max_coverage_check_error": 1.5407833087177636e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/simulator/ae283dd76edc2318/runs/173b5294109822af/000_MLP_fold0_seed0/episode_60004.json",
+        "sha256": "1d42a12b646bfb98ce455168ea0328db55388d580c0ecd2e4d303e3d7fd3fbe3",
+        "success": false,
+        "final_coverage": 0.49366995104676437,
+        "steps": 300,
+        "max_coverage_check_error": 2.948047536643905e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/runs/b887203255d474a6/000_MLP_fold0_seed0/episode_60004.json",
+        "sha256": "8c6f1ea09e8210a715a0dcc623a3a1620d2f821f8567e84510cea53b21c44e7f",
+        "success": false,
+        "final_coverage": 0.13547242938835652,
+        "steps": 300,
+        "max_coverage_check_error": 1.2459779863416287e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/simulator/ae283dd76edc2318/runs/ae5c9735c8ca0aef/015_LSTM_fold0_seed0/episode_60004.json",
+        "sha256": "81d14958189a3709e7cbbf45ed1a11886a283e8fbf026d86c81a0dae456395b6",
+        "success": false,
+        "final_coverage": 0.0,
+        "steps": 300,
+        "max_coverage_check_error": 0.0
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/runs/acdd5a2957cbd357/015_LSTM_fold0_seed0/episode_60004.json",
+        "sha256": "b832073634ec3b835062401aefb99b4ff38e842e653937202c5e0ca32e67fc7b",
+        "success": false,
+        "final_coverage": 0.14976816812253196,
+        "steps": 300,
+        "max_coverage_check_error": 1.057235784474031e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/simulator/ae283dd76edc2318/runs/173b5294109822af/015_LSTM_fold0_seed0/episode_60004.json",
+        "sha256": "9a979ca32be113ae0a62947a1a18555f112e92d778b95ab10f6c89d9eb99a50e",
+        "success": false,
+        "final_coverage": 0.5220587735730771,
+        "steps": 300,
+        "max_coverage_check_error": 2.4342551729894524e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/runs/b887203255d474a6/015_LSTM_fold0_seed0/episode_60004.json",
+        "sha256": "d4a5380d68ba570f308ea3f676dbcd4ea6dbd4478e299f8c426876a0093e3872",
+        "success": true,
+        "final_coverage": 0.9682347680808895,
+        "steps": 190,
+        "max_coverage_check_error": 2.957299872763386e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/simulator/ae283dd76edc2318/runs/ae5c9735c8ca0aef/030_Transformer_fold0_seed0/episode_60004.json",
+        "sha256": "efdda2cb796bf0db087e856e74e21cf530e6f4cc5d7351afeccf006230e4d574",
+        "success": false,
+        "final_coverage": 0.09034661898076993,
+        "steps": 300,
+        "max_coverage_check_error": 8.687734037726713e-08
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/runs/acdd5a2957cbd357/030_Transformer_fold0_seed0/episode_60004.json",
+        "sha256": "540ef08ded3453510ae80f4d9806876907677a1dbc4bb1813a10d73f0123b211",
+        "success": false,
+        "final_coverage": 0.26876701344714793,
+        "steps": 300,
+        "max_coverage_check_error": 1.2427135887005392e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/history_study/ea0cd98eab0cf4fe/simulator/ae283dd76edc2318/runs/173b5294109822af/030_Transformer_fold0_seed0/episode_60004.json",
+        "sha256": "04ec25e89f3d94b7f15de77b7e6f98d9d75b2deaa1442a0de7f3b41fddbdebac",
+        "success": false,
+        "final_coverage": 0.8458116303020666,
+        "steps": 300,
+        "max_coverage_check_error": 1.978803173541266e-07
+      },
+      {
+        "source": "src/pusht_keypoints_run/repaired_policies/proposal_experiments/2d3a372cb1906eac/simulator/003dcd80c0d8094a/runs/b887203255d474a6/030_Transformer_fold0_seed0/episode_60004.json",
+        "sha256": "3e30cf0da7d7cc87cf33ed56995dbb090eb7a2973000291d09439f33f6f3e62c",
+        "success": false,
+        "final_coverage": 0.49665111255354194,
+        "steps": 300,
+        "max_coverage_check_error": 2.633850669786497e-07
+      }
+    ]
+  }
+}

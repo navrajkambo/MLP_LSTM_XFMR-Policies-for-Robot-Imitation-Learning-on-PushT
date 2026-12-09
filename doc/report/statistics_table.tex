@@ -1,0 +1,10 @@
+\begin{tabular}{lrrr}\toprule
+Contrast (success, points) & Mean & 95\% CI, seeds & 95\% CI, starts\\\midrule
+LSTM $k{=}8$ $-$ MLP $k{=}1$ & +10.9 & [3.3, 18.5] & [8.9, 12.9]\\
+LSTM $k{=}8$ $-$ LSTM $k{=}1$ & +10.7 & [1.7, 19.6] & [8.4, 12.9]\\
+LSTM $k{=}2$ $-$ LSTM $k{=}1$ & +7.5 & [2.8, 12.2] & [5.5, 9.6]\\
+LSTM $k{=}8$ $-$ LSTM $k{=}4$ & +1.6 & [-12.2, 15.4] & [-1.2, 4.4]\\
+MLP $k{=}2$ $-$ MLP $k{=}1$ & +2.5 & [-0.3, 5.4] & [1.2, 4.0]\\
+Transformer $k{=}4$ $-$ $k{=}1$ & +3.5 & [-12.6, 19.5] & [1.3, 5.7]\\
+LSTM dropout 0.1 $-$ dropout 0 ($k{=}4$) & +8.5 & [-0.7, 17.8] & [6.4, 10.8]\\
+\bottomrule\end{tabular}
