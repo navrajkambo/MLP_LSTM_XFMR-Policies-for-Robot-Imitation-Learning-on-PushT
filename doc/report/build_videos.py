@@ -21,6 +21,7 @@ from matplotlib.patches import Polygon as PatchPolygon, Circle
 from shapely.geometry import Polygon
 from shapely.ops import unary_union
 import imageio.v2 as imageio
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -35,6 +36,8 @@ CHECKPOINTS = {"MLP": "000_MLP_fold0_seed0", "LSTM": "015_LSTM_fold0_seed0",
                "Transformer": "030_Transformer_fold0_seed0"}
 START = 60004  # Same start, fold and seed as the report's Figures 1 and 4.
 FPS = 10  # The simulator is controlled at 10 Hz, so videos play in real time.
+MP4_DPI = 160  # Grid video is about 1900 px wide; single-panel videos about 740 px.
+GIF_WIDTH_GRID, GIF_WIDTH_SINGLE = 1400, 640
 
 # Goal pose of gym-pusht (x, y, angle) and the T's local geometry (scale 30, length 4).
 GOAL_POSE = (256.0, 256.0, np.pi / 4)
@@ -93,22 +96,24 @@ def draw(ax, row, title):
     ax.set_yticks([])
     ax.set_facecolor("white")
     for s in GOAL:
-        ax.add_patch(PatchPolygon(s, closed=True, fc="#9fd49a", ec="#4e7848", lw=0.8))
+        ax.add_patch(PatchPolygon(s, closed=True, fc="#9fd49a", ec="#4e7848", lw=1.0))
     for s in block_shapes(row["observation"]):
-        ax.add_patch(PatchPolygon(s, closed=True, fc="#7d8691", ec="#3c434b", lw=0.8, alpha=0.9))
+        ax.add_patch(PatchPolygon(s, closed=True, fc="#7d8691", ec="#3c434b", lw=1.0, alpha=0.9))
     px, py = row["observation"][:2]
-    ax.add_patch(Circle((px, py), 15, fc="#3b6fd6", ec="#1d3f86", lw=0.8))
-    ax.plot(*row["action"], marker="x", color="#cc2b24", markersize=6, mew=1.5)
-    ax.set_title(f"{title}\n{row['step'] / 10:4.1f} s   overlap {100 * row['coverage']:5.1f}%", fontsize=9)
+    ax.add_patch(Circle((px, py), 15, fc="#3b6fd6", ec="#1d3f86", lw=1.0))
+    ax.plot(*row["action"], marker="x", color="#cc2b24", markersize=8, mew=2.0)
+    ax.set_title(f"{title}\n{row['step'] / 10:4.1f} s   overlap {100 * row['coverage']:5.1f}%",
+                 fontsize=11, fontweight="bold" if "SUCCESS" in title else "normal")
 
 
 def render(panels, name, ncols, caption):
     """panels: list of (title, trace). Shorter traces hold their last frame."""
     n = max(len(t) for _, t in panels)
     nrows = int(np.ceil(len(panels) / ncols))
-    side = 2.6 if ncols > 1 else 4.4  # Inches per panel; single-panel videos are larger.
-    fig, axes = plt.subplots(nrows, ncols, figsize=(side * ncols, (side + 0.25) * nrows + 0.35), squeeze=False)
-    fig.suptitle(caption, fontsize=9)
+    side = 3.0 if ncols > 1 else 4.6  # Inches per panel; single-panel videos are larger.
+    fig, axes = plt.subplots(nrows, ncols, figsize=(side * ncols, (side + 0.35) * nrows + 0.4),
+                             squeeze=False, dpi=MP4_DPI)
+    fig.suptitle(caption, fontsize=11)
     for ax in axes.flat[len(panels):]:
         ax.set_axis_off()
     frames = []
@@ -121,10 +126,22 @@ def render(panels, name, ncols, caption):
         frames.append(np.asarray(fig.canvas.buffer_rgba())[..., :3].copy())
     plt.close(fig)
     frames += [frames[-1]] * FPS * 2  # Hold the final frame for two seconds.
-    imageio.mimwrite(OUT / f"{name}.mp4", frames, fps=FPS, codec="libx264", quality=7,
-                     macro_block_size=1, ffmpeg_params=["-pix_fmt", "yuv420p"])
-    small = [f[::2, ::2] for f in frames[::2]]  # Half size and every second frame for GIF.
-    imageio.mimwrite(OUT / f"{name}.gif", small, duration=2000 / FPS, loop=0)
+    # Even dimensions are required by H.264 with yuv420p.
+    frames = [f[: f.shape[0] // 2 * 2, : f.shape[1] // 2 * 2] for f in frames]
+    imageio.mimwrite(OUT / f"{name}.mp4", frames, fps=FPS, codec="libx264", quality=None,
+                     macro_block_size=1, pixelformat="yuv420p", ffmpeg_params=["-crf", "18", "-preset", "slow"])
+    # GIF: every second frame (5 fps, same real-time speed), resized with Lanczos filtering
+    # so text stays sharp, and a shared palette so colours do not flicker.
+    width = GIF_WIDTH_GRID if ncols > 1 else GIF_WIDTH_SINGLE
+    images = []
+    for f in frames[::2]:
+        im = Image.fromarray(f)
+        im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
+        images.append(im)
+    palette = images[len(images) // 2].quantize(colors=128, method=Image.MEDIANCUT)
+    images = [im.quantize(palette=palette, dither=Image.Dither.NONE) for im in images]
+    images[0].save(OUT / f"{name}.gif", save_all=True, append_images=images[1:],
+                   duration=int(2000 / FPS), loop=0, optimize=True)
 
 
 def main():
