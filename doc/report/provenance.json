@@ -191,5 +191,133 @@
   "core_history_study_id": "ea0cd98eab0cf4fe",
   "verified_conditions": 18,
   "unique_simulator_starts": 50,
-  "checkpoint_hashes_verified": true
+  "checkpoint_hashes_verified": true,
+  "simulation_illustrations": {
+    "version": 1,
+    "success_example": {
+      "condition": "history_k8",
+      "checkpoint": "015_LSTM_fold0_seed0",
+      "start": 60004,
+      "source": "src\\pusht_keypoints_run\\repaired_policies\\proposal_experiments\\2d3a372cb1906eac\\simulator\\003dcd80c0d8094a\\runs\\b887203255d474a6\\015_LSTM_fold0_seed0\\episode_60004.json",
+      "sha256": "4935fc8a8f1564d3cd11703762a65793231987285b5d84d57959ba0ba8476f6f",
+      "steps": 190,
+      "final_coverage": 0.9682347680808896
+    },
+    "stall_example": {
+      "condition": "history_k4",
+      "checkpoint": "015_LSTM_fold0_seed0",
+      "start": 60004,
+      "source": "src\\pusht_keypoints_run\\repaired_policies\\history_study\\ea0cd98eab0cf4fe\\simulator\\ae283dd76edc2318\\runs\\173b5294109822af\\015_LSTM_fold0_seed0\\episode_60004.json",
+      "sha256": "eb118181ea4f7cf9f4e47f615bf3c702b83dc68d0524928bc17aa05084a65d5d",
+      "mean_last50_pusher_step": 0.00031633135705609556,
+      "mean_last50_pusher_target_distance": 0.00046231034720007664,
+      "final_coverage": 0.5220587735730771
+    },
+    "terminal_example": {
+      "episode": 20,
+      "frames": 142,
+      "before_final_command_coverage": 0.8666136446563846,
+      "after_final_command_coverage": 0.9661293642461755,
+      "dataset": "lerobot/pusht_keypoints",
+      "revision": "ace8c161a68bc025c21a5f29f85b86a9a2c5e64b",
+      "audit_source": "src\\pusht_expert_replay_audit\\0dd21913eeb7b3bb\\episode_summary.csv",
+      "audit_sha256": "8f6cdd081ce7f0e1018cf30c89054064b5c3042a056b305925e818aa5a6f54fa"
+    },
+    "selection": "First sorted successful LSTM k8 case; first sorted stalled LSTM k4 case with final overlap >=20%; first sorted expert episode crossing 95% only after the final command.",
+    "rendering": "Installed gym-pusht RGB renderer, reconstructed saved ordered landmarks; coverage checked against saved records. Illustrative examples, not aggregate performance estimates."
+  },
+  "ubc_crest": {
+    "source_page": "https://brand.ubc.ca/guidelines/downloads/logos-signatures-and-visual-identity-assets/",
+    "download": "https://assets.brand.ubc.ca/downloads/ubc_crest_rgb.zip",
+    "zip_sha256": "e160cc63315642864aee0309a70bd6e86f1b589c989fd92670cbaceb83b74498",
+    "member": "ubc_crest_rgb/ubc-logo-2018-crest-blue-rgb72.jpg",
+    "image_sha256": "affe2e332e14d666ea62b949206284f555ebef4fa58a757e23604665e66011ab",
+    "modifications": "None; embedded original RGB JPG with aspect ratio preserved."
+  },
+  "report_illustration_assets": [
+    {
+      "copy": "build_simulation_figures.py",
+      "sha256": "bf14e60a0021d077dccb075ba3dca3ddf7725675b3f483f3258899870ab255e4"
+    },
+    {
+      "copy": "data/simulation_examples.json",
+      "sha256": "88b0461eeb5145a99db041bcdbb740efa5461337156d2c3f3b68dac1c57b7144"
+    },
+    {
+      "copy": "data/simulation_success.json",
+      "sha256": "4935fc8a8f1564d3cd11703762a65793231987285b5d84d57959ba0ba8476f6f"
+    },
+    {
+      "copy": "data/simulation_stall.json",
+      "sha256": "eb118181ea4f7cf9f4e47f615bf3c702b83dc68d0524928bc17aa05084a65d5d"
+    },
+    {
+      "copy": "data/stall_example_steps.csv",
+      "sha256": "beb26167e2749f346c3c11ae4788a0383c01ab910de7cc5c1c2044ce610a9604"
+    },
+    {
+      "copy": "data/terminal_example_demonstration.csv",
+      "sha256": "aac77ef60d59abae18d3cec80b0f80ef8e34b1508ca20952c48dff5f960623b5"
+    },
+    {
+      "copy": "data/terminal_example_replay.csv",
+      "sha256": "b02152d4f35d9ea312b7ef8beff1ca2a5774178a22d98986c351f8e43c04d8a1"
+    },
+    {
+      "copy": "data/ubc_crest_rgb.zip",
+      "sha256": "e160cc63315642864aee0309a70bd6e86f1b589c989fd92670cbaceb83b74498"
+    },
+    {
+      "copy": "data/ubc_crest_source.json",
+      "sha256": "ac0b83cdf3e4a587e5ec929727378b53e89e0b1e2d33b3287adb7eaf02dce0e4"
+    },
+    {
+      "copy": "data/ubc_logo_rules.pdf",
+      "sha256": "f1feb1530c67a1fe5b0d259c1db23220bd2c34557a7a25a714c45935d4d8746e"
+    },
+    {
+      "copy": "figures/report_comparison_curves.pdf",
+      "sha256": "244e1a85bd01fbd16359eb1f1afc81d989bedee7175a033cee78dbc87f04c8f0"
+    },
+    {
+      "copy": "figures/report_comparison_curves.png",
+      "sha256": "c9ac44db4a5d86c7042be099089edd00611ed9af6d894bebfef58b92881fc9aa"
+    },
+    {
+      "copy": "figures/simulation_ending.pdf",
+      "sha256": "b03d098a7c2762845182747752d38ef2b2e46cd3536333e0f2a4ac36831fbd06"
+    },
+    {
+      "copy": "figures/simulation_ending.png",
+      "sha256": "f9ded9d45f34e0d767a8cfbf4b0f377e87afac9df825b047d3ae37c7d29e5710"
+    },
+    {
+      "copy": "figures/simulation_stall.pdf",
+      "sha256": "d638ef2baa000fa10baf5d169a37f30963e31b7644612894a0f520137c9ed490"
+    },
+    {
+      "copy": "figures/simulation_stall.png",
+      "sha256": "51b0a78149b3fdbc513ea60f731bc31b0b5657c2a0ec1ff484713b0b68cd17a3"
+    },
+    {
+      "copy": "figures/simulation_task.pdf",
+      "sha256": "71a0c210266c2336d7385d8f35150329d58965266add5cdd2a5347b5b7f285f5"
+    },
+    {
+      "copy": "figures/simulation_task.png",
+      "sha256": "0ee4f5ae2aabde5b9324153c2550d9c6814c1379fb73eb051213a0d8dbd9cf71"
+    },
+    {
+      "copy": "figures/stall_overlap.pdf",
+      "sha256": "8db04d9c18683f028c42370a9f4e4f6bfe53a9d674ff987ee73214a10821e31e"
+    },
+    {
+      "copy": "figures/stall_overlap.png",
+      "sha256": "0cfa74657ef4abb7c1ea6535b0f310de670a2fbc9a8c28db6feabdce7b8a3435"
+    },
+    {
+      "copy": "figures/ubc_crest_rgb.jpg",
+      "sha256": "affe2e332e14d666ea62b949206284f555ebef4fa58a757e23604665e66011ab"
+    }
+  ]
 }
